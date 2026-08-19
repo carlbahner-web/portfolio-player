@@ -1,0 +1,2364 @@
+<title>Vinyl Portfolio Player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Literata:opsz,wght@7..72,400;7..72,500&family=Space+Mono:wght@400;700&display=swap">
+
+<style>
+/* The subject is a dark listening room, and the component itself is built in
+   these materials — so this page commits to one visual world rather than
+   offering a light theme it would have to fight. Every colour is painted
+   explicitly so the page holds on either host ground. */
+:root {
+  --ground:   #0a0908;   /* room                          */
+  --surface:  #12100e;   /* panel / card                  */
+  --line:     #262119;   /* hairlines                     */
+  --ink:      #ece6dc;   /* warm off-white                */
+  --ink-dim:  #a2988a;   /* sleeve cardboard              */
+  --ink-mute: #6f6559;
+  --amber:    #d8873f;   /* the needle-drop accent        */
+
+  --display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --body:    "Literata", Georgia, "Times New Roman", serif;
+  --mono:    "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: clamp(28px, 6vw, 72px) clamp(20px, 5vw, 56px) 96px;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 6vw, 68px);
+}
+
+/* ---- masthead ---------------------------------------------------------- */
+
+.masthead {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 62ch;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.eyebrow::after {
+  content: "";
+  height: 1px;
+  flex: 1 1 auto;
+  background: linear-gradient(90deg, var(--line), transparent);
+}
+
+h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(38px, 7vw, 68px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.standfirst {
+  margin: 0;
+  font-size: clamp(16px, 2vw, 18.5px);
+  color: var(--ink-dim);
+  text-wrap: pretty;
+}
+
+.standfirst em { color: var(--ink); font-style: italic; }
+
+/* ---- player ------------------------------------------------------------ */
+
+vinyl-player {
+  --pp-bg: #0d0b0a;
+  --pp-panel: var(--surface);
+  --pp-line: var(--line);
+  --pp-text: var(--ink);
+  --pp-muted: var(--ink-mute);
+  --pp-accent: var(--amber);
+  --pp-font: var(--display);
+  --pp-radius: 10px;
+}
+
+/* ---- the sequence ------------------------------------------------------ */
+
+.sequence {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.beat {
+  background: var(--surface);
+  padding: 26px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* Numbered because this genuinely is a sequence — each step only happens
+   after the one before it. */
+.beat-n {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--amber);
+}
+
+.beat h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.012em;
+  margin: 0;
+}
+
+.beat p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+}
+
+/* ---- notes ------------------------------------------------------------- */
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: clamp(24px, 4vw, 44px);
+  padding-top: clamp(24px, 4vw, 40px);
+  border-top: 1px solid var(--line);
+}
+
+.note h2 {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin: 0 0 12px;
+}
+
+.note p { margin: 0 0 12px; font-size: 15px; color: var(--ink-dim); }
+.note p:last-child { margin-bottom: 0; }
+.note strong { color: var(--ink); font-weight: 500; }
+
+code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  color: var(--ink);
+  background: #1b1713;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.spec {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.spec li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-mute);
+  border-bottom: 1px dotted var(--line);
+  padding-bottom: 7px;
+}
+
+.spec b {
+  color: var(--ink-dim);
+  font-weight: 400;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+a { color: var(--amber); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow">Live preview</p>
+    <h1>Drop the needle</h1>
+    <p class="standfirst">
+      Pick a sleeve from the crate. The record slides out of it, arcs across to
+      the deck, and the tonearm swings over and lowers the needle — then
+      <em>tracks inward in step with the actual playback position</em>, the way
+      a real arm does.
+    </p>
+  </header>
+
+  <vinyl-player heading="Selected Work"></vinyl-player>
+
+  <section class="sequence">
+    <article class="beat">
+      <span class="beat-n">01</span>
+      <h3>Out of the sleeve</h3>
+      <p>The record slides out from behind the cover, which drops back into the
+         crate as the record leaves it.</p>
+    </article>
+    <article class="beat">
+      <span class="beat-n">02</span>
+      <h3>Onto the platter</h3>
+      <p>It arcs over to the deck and settles onto the spindle. The platter
+         spins up under it — a motor coming up to speed, not a loop switching on.</p>
+    </article>
+    <article class="beat">
+      <span class="beat-n">03</span>
+      <h3>Needle down</h3>
+      <p>The arm swings to the lead-in groove and lowers. Pick another record and
+         the whole thing runs in reverse before the next one comes out.</p>
+    </article>
+  </section>
+
+  <section class="notes">
+    <div class="note">
+      <h2>About this preview</h2>
+      <p>The artwork and audio here are <strong>placeholders</strong> — generated
+         sleeves and short synthesised tones, so the page carries no real files.
+         Swap in your own sleeves and 320kbps MP3s and nothing else changes.</p>
+      <p>Playback runs through a native <code>&lt;audio&gt;</code> element, so
+         320kbps MP3 plays as-is — there's no decoding layer to cap the bitrate.</p>
+    </div>
+
+    <div class="note">
+      <h2>Worth trying</h2>
+      <p>Pick a second record <strong>while the first is playing</strong> to see
+         the reverse sequence. Click the record already on the deck to pause —
+         the needle lifts and the platter coasts down.</p>
+      <p>The star button toggles surface noise, synthesised rather than sampled.</p>
+    </div>
+
+    <div class="note">
+      <h2>Specification</h2>
+      <ul class="spec">
+        <li><span>Audio</span><b>320kbps MP3 native</b></li>
+        <li><span>Dependencies</span><b>none</b></li>
+        <li><span>Build step</span><b>none</b></li>
+        <li><span>Platter speed</span><b>33⅓ / 45 rpm</b></li>
+        <li><span>Reduced motion</span><b>honoured</b></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<script type="module">
+/**
+ * Styles for <vinyl-player>.
+ *
+ * Everything lives inside a shadow root, so these selectors can stay short and
+ * cannot leak into (or be broken by) the host page's CSS.
+ *
+ * GEOMETRY NOTE
+ * -------------
+ * All turntable parts are positioned inside `.frame`, a *square* coordinate
+ * space whose side length equals the plinth width. Using one square frame means
+ * a percentage means the same physical distance horizontally and vertically,
+ * which is what makes the tonearm rotation angles below correct at every size.
+ *
+ * Within that frame (units = % of frame side):
+ *   platter centre .......... (35, 36), record radius 29, groove band 12 -> 27
+ *   tonearm pivot ........... (85, 26)
+ *   pivot -> spindle ........ 51.0
+ *   effective arm length .... 53.0  (the usual ~1.035 overhang ratio)
+ *
+ * Solving the pivot/stylus triangle for a stylus sitting `r` from the spindle
+ * gives the arm angles baked into `--arm-*` below: the lead-in groove (r=27)
+ * needs -41.3deg and the run-out groove (r=12) needs -24.4deg. So the arm
+ * sweeps *up* toward 0 as a side plays, exactly like a real one.
+ *
+ * At the rest angle (-62deg) the headshell sits at (60, 73) — clear of the
+ * record, whose lowest point is y=65 — and the arm's centre line passes 39
+ * units from the spindle, so a parked arm never crosses the disc.
+ */
+const styles = /* css */ `
+:host {
+  /* ---- Theming surface: override any of these from the host page ---- */
+  --pp-bg:        #100e0c;
+  --pp-panel:     #191714;
+  --pp-line:      #2c2823;
+  --pp-text:      #ece6dc;
+  --pp-muted:     #8f8578;
+  --pp-accent:    #d8873f;
+  --pp-plinth-1:  #2a2521;
+  --pp-plinth-2:  #14110f;
+  --pp-vinyl-1:   #1a1a1c;
+  --pp-vinyl-2:   #08080a;
+  --pp-radius:    14px;
+  /* How far to zoom into the artwork for the record label. Set to 1 when a
+     track supplies its own purpose-made 'label' image. */
+  --pp-label-zoom: 1.9;
+  --pp-font:      ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+
+  /* ---- Tonearm angles (see geometry note above) ---- */
+  --arm-rest:  -62deg;   /* parked on the armrest        */
+  --arm-start: -41.3deg; /* stylus in the lead-in groove */
+  --arm-end:   -24.4deg; /* stylus in the run-out groove */
+  --arm-angle: var(--arm-rest);
+
+  /* ---- Live state, driven from JS ---- */
+  --lift: 0;             /* 0 = stylus down, 1 = cued/lifted */
+
+  display: block;
+  color: var(--pp-text);
+  font-family: var(--pp-font);
+  -webkit-font-smoothing: antialiased;
+  container-type: inline-size;
+}
+
+:host([hidden]) { display: none; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+.pp {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(20px, 4cqi, 48px);
+  align-items: start;
+  padding: clamp(16px, 3cqi, 32px);
+  background: var(--pp-bg);
+  border: 1px solid var(--pp-line);
+  border-radius: var(--pp-radius);
+}
+
+/* Single column once there isn't room for deck + shelf side by side. */
+@container (max-width: 720px) {
+  .pp { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ==========================================================================
+   Turntable
+   ========================================================================== */
+
+.deck {
+  position: relative;
+  width: 100%;
+  /* Plinth is 82% as tall as it is wide — deep enough that the parked tonearm
+     (headshell at y=73) stays on the plinth. The square frame overhangs below
+     it, but nothing is drawn down there and it is pointer-transparent. */
+  aspect-ratio: 1 / 0.82;
+}
+
+.plinth {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--pp-radius) + 4px);
+  background:
+    linear-gradient(148deg, var(--pp-plinth-1) 0%, var(--pp-plinth-2) 72%),
+    var(--pp-plinth-2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+    0 24px 48px -24px rgba(0, 0, 0, 0.9);
+}
+
+/* Square coordinate frame — the reason the arm maths works.
+   It clips, because .tonearm is a full-square box rotated about a point near
+   its corner: every visible arm part stays well inside the square, but the
+   rotated *box* sweeps far outside it and would otherwise scroll the page
+   sideways on narrow screens. */
+.frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ---- Platter ------------------------------------------------------------ */
+
+.platter {
+  position: absolute;
+  left: 6%;    /* centre (35, 36), radius 29 */
+  top: 7%;
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #2a2622 0 62%, #201d1a 62% 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 6px 18px rgba(0, 0, 0, 0.75),
+    0 2px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* The record itself. Sized to the platter and spun by JS. */
+.disc {
+  position: absolute;
+  inset: 1.5%;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 160ms linear;
+  will-change: transform;
+}
+
+.disc[data-loaded="true"] { opacity: 1; }
+
+/* Fixed highlight that does NOT rotate with the record, so the record reads as
+   spinning underneath a light source rather than carrying its own glare. */
+.sheen {
+  position: absolute;
+  inset: 1.5%;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms linear;
+  background:
+    conic-gradient(from 205deg at 50% 50%,
+      rgba(255, 255, 255, 0.00) 0deg,
+      rgba(255, 255, 255, 0.10) 26deg,
+      rgba(255, 255, 255, 0.00) 62deg,
+      rgba(255, 255, 255, 0.00) 180deg,
+      rgba(255, 255, 255, 0.07) 210deg,
+      rgba(255, 255, 255, 0.00) 250deg);
+  mix-blend-mode: screen;
+}
+
+.disc[data-loaded="true"] ~ .sheen { opacity: 1; }
+
+.spindle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2.4%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #d9d4cc, #6f6a63);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* ---- The vinyl graphic (shared by platter + flying record) --------------- */
+
+.vinyl {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    /* groove bands */
+    repeating-radial-gradient(circle at 50% 50%,
+      rgba(255, 255, 255, 0.055) 0 1px,
+      rgba(0, 0, 0, 0.00) 1px 3px),
+    /* land / lead-in / run-out shading */
+    radial-gradient(circle at 50% 50%,
+      #12100f 0 19%,
+      #0d0c0b 19% 21%,
+      var(--pp-vinyl-1) 21% 92%,
+      var(--pp-vinyl-2) 92% 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 6px 18px -6px rgba(0, 0, 0, 0.8);
+}
+
+.vinyl-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 38%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  overflow: hidden;
+  background: #241f1b;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+
+/* The label defaults to the sleeve art. Both are square, so object-fit alone
+   would shrink the *whole* cover into the circle — title text and all — which
+   reads as a tiny album cover rather than a record label. Zooming in crops to
+   the middle of the artwork instead. Supply a dedicated 'label' image in the
+   track and set --pp-label-zoom: 1 to show it whole. */
+.vinyl-label img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(var(--pp-label-zoom, 1.9));
+}
+
+/* Spindle hole punched through the label. */
+.vinyl-hole {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #050505;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* ---- Tonearm ------------------------------------------------------------ */
+
+.tonearm {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--arm-angle));
+  transform-origin: 85% 26%;   /* the pivot */
+  transition: transform 900ms cubic-bezier(0.33, 0.02, 0.2, 1);
+  pointer-events: none;
+}
+
+/* While a side plays, JS drives --arm-angle every frame; a long CSS transition
+   would fight that, so tracking mode drops to a short smoothing transition. */
+.tonearm[data-tracking="true"] { transition: transform 220ms linear; }
+
+.arm-pivot {
+  position: absolute;
+  left: 85%;
+  top: 26%;
+  width: 7%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: linear-gradient(150deg, #4a443d, #221f1c);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 3px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* Tube runs left from the pivot to the headshell (length 53% of the frame). */
+.arm-tube {
+  position: absolute;
+  left: 32%;         /* 85 - 53 */
+  top: 26%;
+  width: 53%;
+  height: 1.5%;
+  transform: translateY(-50%);
+  border-radius: 2px;
+  background: linear-gradient(180deg, #cfc9c0, #8a847c 45%, #4d4843);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+}
+
+/* Counterweight sits behind the pivot. */
+.arm-weight {
+  position: absolute;
+  left: 92%;
+  top: 26%;
+  width: 8%;
+  height: 5%;
+  transform: translate(0, -50%);
+  border-radius: 3px;
+  background: linear-gradient(180deg, #3a3530, #171412);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.headshell {
+  position: absolute;
+  left: 32%;
+  top: 26%;
+  width: 8%;
+  height: 4.2%;
+  /* The lift raises the whole headshell a touch when cued. */
+  transform: translate(-42%, calc(-50% - (var(--lift) * 1.6%)));
+  transition: transform 260ms cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 2px 3px 3px 2px;
+  background: linear-gradient(180deg, #3e3934, #1b1917);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 3px 7px rgba(0, 0, 0, 0.65);
+}
+
+.stylus {
+  position: absolute;
+  left: 14%;
+  bottom: -46%;
+  width: 10%;
+  height: 52%;
+  background: linear-gradient(180deg, #bdb6ac, #6d675f);
+  clip-path: polygon(0 0, 100% 0, 62% 100%, 38% 100%);
+}
+
+/* Armrest the tonearm parks on. Like a real one it cradles the arm *tube*
+   about 38 units out from the pivot, not the overhanging headshell, and it is
+   rotated to lie along the parked arm. */
+.armrest {
+  position: absolute;
+  left: 67.2%;
+  top: 59.6%;
+  width: 10%;
+  height: 3.4%;
+  transform: translate(-50%, -50%) rotate(-62deg);
+  border-radius: 4px;
+  background: linear-gradient(180deg, #4b443c, #221e1b);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 3px 7px rgba(0, 0, 0, 0.6);
+}
+
+/* ---- Plinth furniture --------------------------------------------------- */
+
+/* Positioned against the plinth, not the square frame — the frame overhangs
+   below the deck and would drop this into the transport panel. */
+.badge {
+  position: absolute;
+  left: 6%;
+  bottom: 4%;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: clamp(9px, 1.5cqi, 11px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pp-muted);
+  pointer-events: none;
+}
+
+.badge b {
+  color: var(--pp-accent);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+/* Strobe dots around the platter rim — a real turntable tell. */
+.strobe {
+  position: absolute;
+  inset: -2.5%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: repeating-conic-gradient(from 0deg,
+    rgba(216, 135, 63, 0.55) 0deg 1.1deg,
+    rgba(0, 0, 0, 0) 1.1deg 5deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 96%, #000 96% 100%);
+          mask: radial-gradient(circle, transparent 0 96%, #000 96% 100%);
+  opacity: 0.45;
+}
+
+/* ==========================================================================
+   Transport / now playing
+   ========================================================================== */
+
+.transport {
+  margin-top: clamp(12px, 2cqi, 20px);
+  padding: 14px 16px;
+  background: var(--pp-panel);
+  border: 1px solid var(--pp-line);
+  border-radius: var(--pp-radius);
+}
+
+.np-title {
+  font-size: clamp(14px, 2.4cqi, 17px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.np-meta {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--pp-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Scrubber ----------------------------------------------------------- */
+
+.scrub {
+  position: relative;
+  margin: 14px 0 10px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.scrub[aria-disabled="true"] { cursor: default; opacity: 0.45; }
+
+.scrub-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: #2a2620;
+  overflow: hidden;
+}
+
+.scrub-buffered,
+.scrub-played {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+}
+
+.scrub-buffered { background: #3b352d; }
+.scrub-played   { background: var(--pp-accent); }
+
+.scrub-knob {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--pp-text);
+  transform: translateY(-50%) scale(0);
+  transition: transform 140ms ease;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+.scrub:hover .scrub-knob,
+.scrub:focus-visible .scrub-knob,
+.scrub[data-dragging="true"] .scrub-knob { transform: translateY(-50%) scale(1); }
+
+.times {
+  display: flex;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--pp-muted);
+  margin-top: -4px;
+}
+
+/* ---- Buttons ------------------------------------------------------------ */
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--pp-line);
+  background: #201d19;
+  border-radius: 10px;
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, transform 80ms ease;
+}
+
+button:hover:not(:disabled)  { background: #2a2620; border-color: #3a352d; }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled              { opacity: 0.35; cursor: default; }
+
+button svg { width: 18px; height: 18px; display: block; fill: currentColor; }
+
+.play {
+  background: var(--pp-accent);
+  border-color: var(--pp-accent);
+  color: #17120c;
+  padding: 10px;
+}
+
+.play:hover:not(:disabled) { background: #e59a52; border-color: #e59a52; }
+.play svg { width: 20px; height: 20px; }
+
+.spacer { flex: 1 1 auto; }
+
+.toggle[aria-pressed="true"] {
+  border-color: var(--pp-accent);
+  color: var(--pp-accent);
+}
+
+/* Volume */
+.vol {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vol input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 74px;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.vol input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #2a2620;
+}
+.vol input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: #2a2620;
+}
+.vol input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--pp-text);
+  border: none;
+}
+.vol input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pp-text);
+  border: none;
+}
+
+/* ==========================================================================
+   Shelf of sleeves
+   ========================================================================== */
+
+.shelf-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.shelf-head h3 {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pp-muted);
+  font-weight: 600;
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(112px, 22cqi, 150px), 1fr));
+  gap: clamp(10px, 1.6cqi, 18px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sleeve {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  border-radius: 3px;
+  cursor: pointer;
+  text-align: left;
+  /* The peeking record is drawn outside the sleeve's box. */
+  overflow: visible;
+}
+
+/* These are <span>s inside a <button>; without display:block they stay inline,
+   where aspect-ratio does not apply and the whole sleeve collapses to nothing. */
+.sleeve-stack {
+  display: block;
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 3px;
+}
+
+/* Record poking out of the sleeve on hover. */
+.sleeve-peek {
+  display: block;
+  position: absolute;
+  inset: 3% 3% 3% 3%;
+  border-radius: 50%;
+  transform: translateX(0) rotate(0deg);
+  transition: transform 420ms cubic-bezier(0.22, 0.8, 0.3, 1);
+  z-index: 0;
+}
+
+.sleeve:hover .sleeve-peek,
+.sleeve:focus-visible .sleeve-peek { transform: translateX(26%) rotate(-4deg); }
+
+.sleeve[data-state="deck"] .sleeve-peek { opacity: 0; transition: none; }
+
+.sleeve-art {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #1c1916;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 10px 22px -12px rgba(0, 0, 0, 0.95);
+  transition: transform 300ms cubic-bezier(0.22, 0.8, 0.3, 1), box-shadow 300ms ease;
+}
+
+.sleeve-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Spine shading so the square reads as a printed cardboard sleeve. */
+.sleeve-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.42) 0, rgba(0, 0, 0, 0) 7%),
+    linear-gradient(200deg, rgba(255, 255, 255, 0.10) 0, rgba(255, 255, 255, 0) 42%);
+}
+
+.sleeve:hover .sleeve-art,
+.sleeve:focus-visible .sleeve-art { transform: translateY(-4px); }
+
+.sleeve-meta {
+  display: block;
+  margin-top: 8px;
+  min-width: 0;
+}
+
+.sleeve-title {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sleeve-sub {
+  display: block;
+  font-size: 11px;
+  color: var(--pp-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The sleeve whose record is currently on the deck reads as empty. */
+.sleeve[data-state="deck"] .sleeve-art {
+  filter: saturate(0.25) brightness(0.5);
+}
+
+.sleeve[data-state="deck"] .sleeve-art::before {
+  content: "ON THE DECK";
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  padding: 5px 6px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-align: center;
+  color: var(--pp-accent);
+  background: rgba(0, 0, 0, 0.6);
+}
+
+:where(button, .sleeve):focus-visible {
+  outline: 2px solid var(--pp-accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Flight layer — the record travelling from sleeve to platter
+   ========================================================================== */
+
+.flight {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  /* A record mid-flight must never add scrollbars to the host page. */
+  overflow: hidden;
+  /* Hidden from AT: it is pure decoration mid-transition. */
+}
+
+.flier {
+  position: fixed;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.flier-sleeve {
+  position: fixed;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.95);
+  will-change: transform;
+}
+
+.flier-sleeve img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   Status / errors
+   ========================================================================== */
+
+.status {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--pp-muted);
+  min-height: 1em;
+}
+
+.status[data-error="true"] { color: #e2725b; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Reduced motion — keep the mechanism, drop the travel
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .tonearm,
+  .headshell,
+  .sleeve-art,
+  .sleeve-peek { transition-duration: 1ms !important; }
+  .strobe { display: none; }
+}
+`;
+
+
+/**
+ * Synthesised surface noise for the needle drop.
+ *
+ * This deliberately runs as its own little Web Audio graph and never touches
+ * the <audio> element. Routing the element through a MediaElementSource would
+ * taint the graph whenever the MP3 is served cross-origin without CORS headers,
+ * and would silence playback outright on some browsers. Keeping the two apart
+ * means crackle is always safe to enable, wherever the audio is hosted.
+ *
+ * The graph:
+ *   noise loop -> lowpass -> hiss gain ----+
+ *   pop bursts -> bandpass -> pop gain ----+--> master gain -> destination
+ */
+
+const NOISE_SECONDS = 2.4;
+
+class Crackle {
+  constructor() {
+    this.ctx = null;
+    this.master = null;
+    this.hissSource = null;
+    this.noiseBuffer = null;
+    this.popTimer = null;
+    this.running = false;
+    this.level = 1;
+  }
+
+  /** True when the browser gives us Web Audio at all. */
+  static get supported() {
+    return typeof window !== 'undefined' &&
+      Boolean(window.AudioContext || window.webkitAudioContext);
+  }
+
+  _ensureContext() {
+    if (this.ctx) return this.ctx;
+    const Ctor = window.AudioContext || window.webkitAudioContext;
+    if (!Ctor) return null;
+
+    this.ctx = new Ctor();
+    this.master = this.ctx.createGain();
+    this.master.gain.value = 0;
+    this.master.connect(this.ctx.destination);
+
+    // One buffer of white noise, reused for both the hiss loop and the pops.
+    const frames = Math.floor(this.ctx.sampleRate * NOISE_SECONDS);
+    const buffer = this.ctx.createBuffer(1, frames, this.ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < frames; i += 1) data[i] = Math.random() * 2 - 1;
+    this.noiseBuffer = buffer;
+
+    return this.ctx;
+  }
+
+  /**
+   * Start the surface noise. `level` scales the whole thing (0..1) so it can
+   * follow the player's volume slider.
+   */
+  async start(level = 1) {
+    const ctx = this._ensureContext();
+    if (!ctx) return;
+
+    // Browsers hand back a suspended context until a user gesture; selecting a
+    // record *is* that gesture, so this resolves immediately in practice.
+    if (ctx.state === 'suspended') {
+      try { await ctx.resume(); } catch { /* autoplay policy — stay quiet */ }
+    }
+
+    this.level = level;
+    if (this.running) {
+      this.setLevel(level);
+      return;
+    }
+    this.running = true;
+
+    // --- continuous hiss -------------------------------------------------
+    const src = ctx.createBufferSource();
+    src.buffer = this.noiseBuffer;
+    src.loop = true;
+
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 2600;
+
+    const hissGain = ctx.createGain();
+    hissGain.gain.value = 0.05;
+
+    src.connect(lp).connect(hissGain).connect(this.master);
+    src.start();
+    this.hissSource = src;
+
+    // --- the drop itself: one short thump, then random pops --------------
+    this._drop();
+    this._schedulePop();
+
+    // Fade the whole thing in so it doesn't click on.
+    const now = ctx.currentTime;
+    this.master.gain.cancelScheduledValues(now);
+    this.master.gain.setValueAtTime(0, now);
+    this.master.gain.linearRampToValueAtTime(level, now + 0.25);
+  }
+
+  /** The audible "thunk" of the stylus meeting the record. */
+  _drop() {
+    const ctx = this.ctx;
+    if (!ctx) return;
+
+    const src = ctx.createBufferSource();
+    src.buffer = this.noiseBuffer;
+
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 160;
+    bp.Q.value = 1.4;
+
+    const g = ctx.createGain();
+    const now = ctx.currentTime;
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.9, now + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+
+    src.connect(bp).connect(g).connect(this.master);
+    src.start(now);
+    src.stop(now + 0.3);
+  }
+
+  /** Fire a single dust pop, then queue the next at a random interval. */
+  _schedulePop() {
+    if (!this.running || !this.ctx) return;
+
+    const ctx = this.ctx;
+    const src = ctx.createBufferSource();
+    src.buffer = this.noiseBuffer;
+    // Start at a random offset so successive pops don't sound identical.
+    const offset = Math.random() * (NOISE_SECONDS - 0.05);
+
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 900 + Math.random() * 2600;
+    bp.Q.value = 0.9;
+
+    const g = ctx.createGain();
+    const now = ctx.currentTime;
+    const peak = 0.16 + Math.random() * 0.3;
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(peak, now + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+
+    src.connect(bp).connect(g).connect(this.master);
+    src.start(now, offset, 0.05);
+
+    this.popTimer = setTimeout(() => this._schedulePop(), 120 + Math.random() * 1400);
+  }
+
+  /** Follow the host player's volume. */
+  setLevel(level) {
+    this.level = level;
+    if (!this.ctx || !this.running) return;
+    const now = this.ctx.currentTime;
+    this.master.gain.cancelScheduledValues(now);
+    this.master.gain.linearRampToValueAtTime(level, now + 0.12);
+  }
+
+  /** Fade out and tear the graph down. */
+  stop() {
+    if (!this.running || !this.ctx) return;
+    this.running = false;
+
+    clearTimeout(this.popTimer);
+    this.popTimer = null;
+
+    const ctx = this.ctx;
+    const now = ctx.currentTime;
+    this.master.gain.cancelScheduledValues(now);
+    this.master.gain.setValueAtTime(this.master.gain.value, now);
+    this.master.gain.linearRampToValueAtTime(0, now + 0.2);
+
+    const src = this.hissSource;
+    this.hissSource = null;
+    if (src) {
+      // Let the fade finish before killing the source.
+      setTimeout(() => { try { src.stop(); } catch { /* already stopped */ } }, 260);
+    }
+  }
+
+  /** Release the AudioContext entirely (component teardown). */
+  destroy() {
+    this.stop();
+    const ctx = this.ctx;
+    this.ctx = null;
+    if (ctx) setTimeout(() => { try { ctx.close(); } catch { /* noop */ } }, 300);
+  }
+}
+
+
+/**
+ * <vinyl-player> — an interactive record-player portfolio piece.
+ *
+ * Pick a sleeve; the record slides out of it, flies onto the platter, the
+ * platter spins up, the tonearm swings across and drops, and the track plays.
+ *
+ * It is a plain custom element with no dependencies and no build step, so it
+ * drops into any site — static HTML, Squarespace/Webflow code blocks, React,
+ * Astro, whatever.
+ *
+ *   <script type="module" src="/src/vinyl-player.js"><\/script>
+ *   <vinyl-player src="/tracks.json"></vinyl-player>
+ *
+ * Tracks can also come from a property (`el.tracks = [...]`) or an inline
+ * <script type="application/json"> child. See README.md.
+ */
+
+
+
+
+/* -------------------------------------------------------------------------- */
+/* helpers                                                                     */
+/* -------------------------------------------------------------------------- */
+
+const SPIN_PERIOD_MS = 1800;          // one revolution at 33 1/3 rpm
+const BASE_RPM = 100 / 3;             // 33.333…
+
+const prefersReducedMotion = () =>
+  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
+const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return '--:--';
+  const total = Math.floor(seconds);
+  const m = Math.floor(total / 60);
+  const s = total % 60;
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+/**
+ * Run a Web Animations keyframe set and resolve when it settles.
+ * Cancelling an animation rejects `.finished`; callers treat that as "the
+ * sequence was superseded", so swallow it here and report it via the result.
+ */
+function animate(el, keyframes, options) {
+  const anim = el.animate(keyframes, { fill: 'both', ...options });
+  return anim.finished.then(() => true, () => false);
+}
+
+const svg = (paths) =>
+  `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${paths}</svg>`;
+
+const ICONS = {
+  play:  svg('<path d="M8 5.14v13.72L19 12 8 5.14z"/>'),
+  pause: svg('<path d="M7 5h3.2v14H7zm6.8 0H17v14h-3.2z"/>'),
+  prev:  svg('<path d="M7 6h2.2v12H7zm10 0v12l-8.2-6z"/>'),
+  next:  svg('<path d="M14.8 6H17v12h-2.2zM7 6l8.2 6L7 18z"/>'),
+  vol:   svg('<path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4zM15.4 8.6a4.6 4.6 0 010 6.8l-1.2-1.4a2.8 2.8 0 000-4z"/>'),
+  dust:  svg('<path d="M12 3.2l1.9 4.3 4.6.5-3.4 3.1 1 4.6L12 13.4l-4.1 2.3 1-4.6L5.5 8l4.6-.5z"/>'),
+};
+
+/** Markup for a record. Shared by the platter, the shelf peek and the flier. */
+function vinylHTML(labelSrc, alt = '') {
+  const label = labelSrc
+    ? `<div class="vinyl-label"><img src="${escapeHTML(labelSrc)}" alt="${escapeHTML(alt)}" draggable="false"></div>`
+    : '<div class="vinyl-label"></div>';
+  return `<div class="vinyl">${label}<div class="vinyl-hole"></div></div>`;
+}
+
+/* -------------------------------------------------------------------------- */
+/* component                                                                   */
+/* -------------------------------------------------------------------------- */
+
+class VinylPlayer extends HTMLElement {
+  static observedAttributes = ['src', 'heading', 'autoadvance', 'crackle'];
+
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' });
+
+    /** @type {Array<object>} */
+    this._tracks = [];
+    /** Index of the record currently on the platter, or -1. */
+    this.current = -1;
+    /** Bumped on every new selection so stale animation steps bail out. */
+    this._gen = 0;
+    /** True while a record is travelling. */
+    this._busy = false;
+
+    this._spin = null;          // WAAPI animation driving platter rotation
+    this._spinRamp = null;      // rAF id for the spin-up/down ramp
+    this._tick = null;          // rAF id for tonearm tracking
+    this._dragging = false;
+    this._volume = 0.85;
+    this._crackleOn = true;
+    this._crackle = Crackle.supported ? new Crackle() : null;
+
+    this._onKeyScrub = this._onKeyScrub.bind(this);
+    this._onPointerMove = this._onPointerMove.bind(this);
+    this._onPointerUp = this._onPointerUp.bind(this);
+  }
+
+  /* ---- public API ------------------------------------------------------ */
+
+  get tracks() { return this._tracks; }
+
+  set tracks(value) {
+    this._tracks = Array.isArray(value) ? value.map(normaliseTrack) : [];
+    // Before _build() there is no shelf to render into; connectedCallback
+    // renders once it exists.
+    if (this._built) this._renderShelf();
+  }
+
+  /** Put a record on the deck and play it. */
+  play(index = this.current) {
+    if (index < 0 || index >= this._tracks.length) return;
+    if (index === this.current) return this._resume();
+    return this._select(index);
+  }
+
+  pause() {
+    if (!this.audio || this.audio.paused) return;
+    this.audio.pause();
+  }
+
+  /* ---- lifecycle ------------------------------------------------------- */
+
+  connectedCallback() {
+    if (!this._built) this._build();
+
+    // Tracks may arrive from an attribute, an inline JSON block, or the
+    // property setter having run before upgrade. Handle all three.
+    upgradeProperty(this, 'tracks');
+    if (this._tracks.length) this._renderShelf();
+    else this._loadTracksFromDOM();
+  }
+
+  disconnectedCallback() {
+    this._stopTick();
+    cancelAnimationFrame(this._spinRamp);
+    this._spin?.cancel();
+    this._crackle?.destroy();
+    if (this.audio) {
+      this.audio.pause();
+      this.audio.removeAttribute('src');
+      this.audio.load();
+    }
+    window.removeEventListener('pointermove', this._onPointerMove);
+    window.removeEventListener('pointerup', this._onPointerUp);
+  }
+
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (oldValue === newValue) return;
+    if (!this._built) return;
+    if (name === 'src') this._loadTracksFromDOM();
+    if (name === 'heading') this._syncHeading();
+    if (name === 'crackle') this._crackleOn = newValue !== 'off';
+  }
+
+  /* ---- construction ---------------------------------------------------- */
+
+  _build() {
+    this._built = true;
+    this._crackleOn = this.getAttribute('crackle') !== 'off';
+
+    const root = this.shadowRoot;
+    root.innerHTML = `
+      <style>${styles}</style>
+      <div class="pp" part="container">
+        <div class="deck-col">
+          <div class="deck" part="deck">
+            <div class="plinth">
+              <div class="badge"><b>33&#8531;</b><span>RPM</span></div>
+            </div>
+            <div class="frame">
+              <div class="platter">
+                <div class="strobe"></div>
+                <div class="disc" id="disc"></div>
+                <div class="sheen"></div>
+                <div class="spindle"></div>
+              </div>
+              <div class="armrest"></div>
+              <div class="tonearm" id="tonearm">
+                <div class="arm-tube"></div>
+                <div class="arm-weight"></div>
+                <div class="arm-pivot"></div>
+                <div class="headshell"><div class="stylus"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="transport" part="transport">
+            <p class="np-title" id="npTitle">Choose a record</p>
+            <p class="np-meta" id="npMeta">Pick a sleeve to drop the needle</p>
+
+            <div class="scrub" id="scrub" role="slider" tabindex="0"
+                 aria-label="Seek" aria-valuemin="0" aria-valuemax="100"
+                 aria-valuenow="0" aria-valuetext="0:00" aria-disabled="true">
+              <div class="scrub-track">
+                <div class="scrub-buffered" id="buffered"></div>
+                <div class="scrub-played" id="played"></div>
+              </div>
+              <div class="scrub-knob" id="knob"></div>
+            </div>
+            <div class="times">
+              <span id="tCur">0:00</span>
+              <span id="tDur">--:--</span>
+            </div>
+
+            <div class="controls">
+              <button id="prev" title="Previous record" aria-label="Previous record" disabled>${ICONS.prev}</button>
+              <button id="playBtn" class="play" title="Play" aria-label="Play" disabled>${ICONS.play}</button>
+              <button id="next" title="Next record" aria-label="Next record" disabled>${ICONS.next}</button>
+              <span class="spacer"></span>
+              <button id="crackleBtn" class="toggle" title="Surface noise"
+                      aria-label="Surface noise" aria-pressed="true">${ICONS.dust}</button>
+              <span class="vol">
+                ${ICONS.vol}
+                <input id="vol" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="Volume">
+              </span>
+            </div>
+
+            <p class="status" id="status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="shelf-col">
+          <div class="shelf-head">
+            <h3 id="heading">The Crate</h3>
+            <span class="np-meta" id="count"></span>
+          </div>
+          <ul class="shelf" id="shelf"></ul>
+        </div>
+      </div>
+      <div class="flight" id="flight" aria-hidden="true"></div>
+    `;
+
+    const $ = (id) => root.getElementById(id);
+    this.el = {
+      disc: $('disc'), tonearm: $('tonearm'), shelf: $('shelf'),
+      npTitle: $('npTitle'), npMeta: $('npMeta'), status: $('status'),
+      scrub: $('scrub'), played: $('played'), buffered: $('buffered'), knob: $('knob'),
+      tCur: $('tCur'), tDur: $('tDur'), playBtn: $('playBtn'),
+      prev: $('prev'), next: $('next'), crackleBtn: $('crackleBtn'),
+      vol: $('vol'), flight: $('flight'), heading: $('heading'), count: $('count'),
+    };
+
+    // The <audio> element lives in the shadow root: hidden, but a real element
+    // so the browser handles range requests, codecs and media session for us.
+    this.audio = new Audio();
+    this.audio.preload = 'none';
+    this.audio.volume = this._volume;
+    if (this.hasAttribute('crossorigin')) {
+      this.audio.crossOrigin = this.getAttribute('crossorigin');
+    }
+    root.appendChild(this.audio);
+
+    this._wireAudio();
+    this._wireControls();
+    this._syncHeading();
+
+    // The platter rotation is one infinite animation whose playbackRate we
+    // ramp, which gives a genuine spin-up and spin-down for free.
+    this._spin = this.el.disc.animate(
+      [{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }],
+      { duration: SPIN_PERIOD_MS, iterations: Infinity, easing: 'linear' },
+    );
+    this._spin.pause();
+    this._spin.playbackRate = 0;
+  }
+
+  _syncHeading() {
+    if (this.el?.heading) {
+      this.el.heading.textContent = this.getAttribute('heading') || 'The Crate';
+    }
+  }
+
+  /* ---- track sources --------------------------------------------------- */
+
+  async _loadTracksFromDOM() {
+    const inline = this.querySelector('script[type="application/json"]');
+    if (inline) {
+      try {
+        this.tracks = JSON.parse(inline.textContent);
+        return;
+      } catch (err) {
+        this._setStatus(`Could not parse inline track list: ${err.message}`, true);
+      }
+    }
+
+    const src = this.getAttribute('src');
+    if (!src) return;
+
+    try {
+      const res = await fetch(src, { credentials: 'same-origin' });
+      if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+      const data = await res.json();
+      this.tracks = Array.isArray(data) ? data : data.tracks;
+    } catch (err) {
+      this._setStatus(`Could not load ${src}: ${err.message}`, true);
+    }
+  }
+
+  /* ---- shelf ----------------------------------------------------------- */
+
+  _renderShelf() {
+    const { shelf, count } = this.el;
+    shelf.innerHTML = '';
+
+    this._tracks.forEach((track, i) => {
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.className = 'sleeve';
+      btn.type = 'button';
+      btn.dataset.index = String(i);
+      btn.setAttribute('aria-label', `Play ${track.title}${track.artist ? ` by ${track.artist}` : ''}`);
+      btn.innerHTML = `
+        <span class="sleeve-stack">
+          <span class="sleeve-peek">${vinylHTML(track.label)}</span>
+          <span class="sleeve-art">
+            <img src="${escapeHTML(track.sleeve)}" alt="${escapeHTML(track.title)} sleeve artwork"
+                 draggable="false" loading="lazy">
+          </span>
+        </span>
+        <span class="sleeve-meta">
+          <span class="sleeve-title">${escapeHTML(track.title)}</span>
+          <span class="sleeve-sub">${escapeHTML(track.artist || '')}</span>
+        </span>`;
+      btn.addEventListener('click', () => this._onSleeveClick(i));
+      li.appendChild(btn);
+      shelf.appendChild(li);
+    });
+
+    count.textContent = this._tracks.length
+      ? `${this._tracks.length} record${this._tracks.length === 1 ? '' : 's'}`
+      : '';
+
+    this._syncButtons();
+  }
+
+  _sleeveEl(index) {
+    return this.el.shelf.querySelector(`.sleeve[data-index="${index}"]`);
+  }
+
+  _onSleeveClick(index) {
+    // Clicking the record that's already on the deck toggles playback rather
+    // than pointlessly taking it off and putting it back.
+    if (index === this.current && !this._busy) {
+      return this.audio.paused ? this._resume() : this.pause();
+    }
+    this._select(index);
+  }
+
+  /* ---- the main sequence ----------------------------------------------- */
+
+  async _select(index) {
+    const track = this._tracks[index];
+    if (!track) return;
+
+    const gen = ++this._gen;
+    this._busy = true;
+    this._syncButtons();
+
+    this.audio.pause();
+    this._stopTick();
+    this._crackle?.stop();
+
+    const reduced = prefersReducedMotion();
+
+    // 1. Clear the deck: lift the arm, stop the platter, put the old record back.
+    if (this.current !== -1) {
+      this._setArm('rest', { lift: true });
+      await this._rampSpin(0, reduced ? 0 : 700);
+      if (gen !== this._gen) return;
+      await this._returnRecord(this.current, gen, reduced);
+      if (gen !== this._gen) return;
+    }
+
+    this.current = index;
+    this._updateNowPlaying(track);
+    this._setStatus('');
+
+    // 2. Load the audio while the record is still travelling, so by the time
+    //    the needle lands the browser usually has enough buffered to start.
+    this.audio.preload = 'auto';
+    this.audio.src = track.src;
+    this.audio.load();
+
+    // 3. Slide the record out of the sleeve and fly it to the platter.
+    await this._takeRecord(index, gen, reduced);
+    if (gen !== this._gen) return;
+
+    // 4. Spin up, swing the arm over, drop the needle.
+    this._setArm('rest', { lift: true });
+    await this._rampSpin(rpmRate(track.rpm), reduced ? 0 : 1100);
+    if (gen !== this._gen) return;
+
+    this._setArm('start', { lift: true });
+    if (!reduced) await wait(900);
+    if (gen !== this._gen) return;
+
+    this._setArm('start', { lift: false });
+    if (!reduced) await wait(260);
+    if (gen !== this._gen) return;
+
+    this._busy = false;
+    await this._startPlayback(gen);
+  }
+
+  /** Fly a record from its sleeve in the shelf onto the platter. */
+  async _takeRecord(index, gen, reduced) {
+    const sleeveEl = this._sleeveEl(index);
+    const track = this._tracks[index];
+
+    // The platter record is the destination; build it now so the swap at the
+    // end of the flight is pixel-identical.
+    this.el.disc.innerHTML = vinylHTML(track.label, '');
+    this.el.disc.dataset.loaded = 'false';
+
+    if (!sleeveEl || reduced) {
+      this.el.disc.dataset.loaded = 'true';
+      if (sleeveEl) sleeveEl.dataset.state = 'deck';
+      return;
+    }
+
+    const artEl = sleeveEl.querySelector('.sleeve-art');
+    const from = artEl.getBoundingClientRect();
+    const to = this.el.disc.getBoundingClientRect();
+    if (!from.width || !to.width) {           // laid out off-screen; skip travel
+      this.el.disc.dataset.loaded = 'true';
+      sleeveEl.dataset.state = 'deck';
+      return;
+    }
+
+    // Hide the real sleeve and stand in with fixed-position clones, so the
+    // record can travel above every stacking context on the page.
+    sleeveEl.style.visibility = 'hidden';
+
+    const inset = from.width * 0.03;          // matches .sleeve-peek
+    const size = from.width - inset * 2;
+    const flier = this._makeFlier('flier', from.left + inset, from.top + inset, size, size);
+    flier.innerHTML = vinylHTML(track.label, '');
+    const sleeve = this._makeFlier('flier-sleeve', from.left, from.top, from.width, from.height);
+    sleeve.innerHTML = `<img src="${escapeHTML(track.sleeve)}" alt="" draggable="false">`;
+
+    // Phase A — slide the record out from behind the sleeve.
+    await animate(flier, [
+      { transform: 'translateX(0) rotate(0deg)' },
+      { transform: 'translateX(58%) rotate(-5deg)' },
+    ], { duration: 620, easing: 'cubic-bezier(.22,.75,.28,1)' });
+
+    if (gen !== this._gen) { this._clearFlight(); sleeveEl.style.visibility = ''; return; }
+
+    // Phase B — arc it over to the platter while the sleeve drops back.
+    const dx = (to.left + to.width / 2) - (from.left + inset + size / 2);
+    const dy = (to.top + to.height / 2) - (from.top + inset + size / 2);
+    const scale = to.width / size;
+
+    const sleeveDrop = animate(sleeve, [
+      { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+      { transform: 'translateY(14px) rotate(1.5deg)', opacity: 0 },
+    ], { duration: 520, delay: 120, easing: 'ease-in' });
+
+    await animate(flier, [
+      { transform: 'translateX(58%) rotate(-5deg) scale(1)', offset: 0 },
+      { transform: `translate(${dx * 0.52}px, ${dy * 0.5 - 54}px) rotate(140deg) scale(${(1 + scale) / 2})`, offset: 0.55 },
+      { transform: `translate(${dx}px, ${dy}px) rotate(320deg) scale(${scale})`, offset: 1 },
+    ], { duration: 950, easing: 'cubic-bezier(.36,.06,.22,1)' });
+
+    await sleeveDrop;
+
+    // Reveal the platter record and drop the stand-ins in the same frame.
+    this.el.disc.dataset.loaded = 'true';
+    sleeveEl.style.visibility = '';
+    sleeveEl.dataset.state = 'deck';
+    this._clearFlight();
+  }
+
+  /** Reverse of `_takeRecord`: platter back to sleeve. */
+  async _returnRecord(index, gen, reduced) {
+    const sleeveEl = this._sleeveEl(index);
+    this.el.disc.dataset.loaded = 'false';
+
+    if (!sleeveEl) return;
+    if (reduced) { sleeveEl.dataset.state = ''; return; }
+
+    const artEl = sleeveEl.querySelector('.sleeve-art');
+    const to = artEl.getBoundingClientRect();
+    const from = this.el.disc.getBoundingClientRect();
+    if (!to.width || !from.width) { sleeveEl.dataset.state = ''; return; }
+
+    const track = this._tracks[index];
+    const inset = to.width * 0.03;
+    const size = to.width - inset * 2;
+    const scale = from.width / size;
+
+    // Start the flier where the record *is* (platter), expressed as a
+    // transform off its resting place in the sleeve — same frame of reference
+    // as the outbound trip, just played backwards.
+    const dx = (from.left + from.width / 2) - (to.left + inset + size / 2);
+    const dy = (from.top + from.height / 2) - (to.top + inset + size / 2);
+
+    const flier = this._makeFlier('flier', to.left + inset, to.top + inset, size, size);
+    flier.innerHTML = vinylHTML(track.label, '');
+    sleeveEl.dataset.state = '';
+    sleeveEl.style.visibility = 'hidden';
+
+    const sleeve = this._makeFlier('flier-sleeve', to.left, to.top, to.width, to.height);
+    sleeve.innerHTML = `<img src="${escapeHTML(track.sleeve)}" alt="" draggable="false">`;
+    sleeve.style.opacity = '0';
+
+    animate(sleeve, [{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: 480, easing: 'ease-out' });
+
+    await animate(flier, [
+      { transform: `translate(${dx}px, ${dy}px) rotate(0deg) scale(${scale})` },
+      { transform: `translate(${dx * 0.52}px, ${dy * 0.5 - 54}px) rotate(-140deg) scale(${(1 + scale) / 2})`, offset: 0.5 },
+      { transform: 'translateX(58%) rotate(-260deg) scale(1)' },
+    ], { duration: 880, easing: 'cubic-bezier(.36,.06,.22,1)' });
+
+    if (gen !== this._gen) { this._clearFlight(); sleeveEl.style.visibility = ''; return; }
+
+    // Slide it home.
+    await animate(flier, [
+      { transform: 'translateX(58%) rotate(-260deg)' },
+      { transform: 'translateX(0) rotate(-360deg)' },
+    ], { duration: 520, easing: 'cubic-bezier(.4,0,.2,1)' });
+
+    sleeveEl.style.visibility = '';
+    this._clearFlight();
+  }
+
+  _makeFlier(className, left, top, width, height) {
+    const el = document.createElement('div');
+    el.className = className;
+    Object.assign(el.style, {
+      left: `${left}px`, top: `${top}px`,
+      width: `${width}px`, height: `${height}px`,
+    });
+    this.el.flight.appendChild(el);
+    return el;
+  }
+
+  _clearFlight() {
+    this.el.flight.innerHTML = '';
+  }
+
+  /* ---- platter + tonearm ----------------------------------------------- */
+
+  /**
+   * Ease the platter's rotation rate toward `target` over `ms`.
+   * Resolves when the ramp completes.
+   */
+  _rampSpin(target, ms) {
+    cancelAnimationFrame(this._spinRamp);
+    const anim = this._spin;
+    if (!anim) return Promise.resolve();
+
+    const from = anim.playbackRate;
+    if (target > 0) anim.play();
+    if (ms <= 0 || from === target) {
+      anim.playbackRate = target;
+      if (target === 0) anim.pause();
+      return Promise.resolve();
+    }
+
+    return new Promise((resolve) => {
+      const start = performance.now();
+      const step = (now) => {
+        const t = clamp((now - start) / ms, 0, 1);
+        // easeOutCubic: quick off the mark, settles gently — like a real motor.
+        const eased = 1 - Math.pow(1 - t, 3);
+        anim.playbackRate = from + (target - from) * eased;
+        if (t < 1) {
+          this._spinRamp = requestAnimationFrame(step);
+        } else {
+          anim.playbackRate = target;
+          if (target === 0) anim.pause();
+          resolve();
+        }
+      };
+      this._spinRamp = requestAnimationFrame(step);
+    });
+  }
+
+  /** Move the tonearm. `where` is 'rest' | 'start' | 'end' | a number 0..1. */
+  _setArm(where, { lift = false, tracking = false } = {}) {
+    const arm = this.el.tonearm;
+    arm.dataset.tracking = String(tracking);
+    this.style.setProperty('--lift', lift ? '1' : '0');
+
+    if (typeof where === 'number') {
+      const a = this._armAngles();
+      const angle = a.start + (a.end - a.start) * clamp(where, 0, 1);
+      this.style.setProperty('--arm-angle', `${angle.toFixed(3)}deg`);
+      return;
+    }
+    this.style.setProperty('--arm-angle', `var(--arm-${where})`);
+  }
+
+  /** Read the configured angles so themes can override the geometry. */
+  _armAngles() {
+    const cs = getComputedStyle(this);
+    const num = (name, fallback) => {
+      const v = parseFloat(cs.getPropertyValue(name));
+      return Number.isFinite(v) ? v : fallback;
+    };
+    return { start: num('--arm-start', -42.4), end: num('--arm-end', -25.5) };
+  }
+
+  /* ---- playback -------------------------------------------------------- */
+
+  async _startPlayback(gen) {
+    try {
+      await this.audio.play();
+    } catch (err) {
+      if (gen !== this._gen) return;
+
+      // A new selection cancelled this one — the newer sequence owns the deck.
+      if (err?.name === 'AbortError') return;
+
+      this._setArm('start', { lift: true });
+      await this._rampSpin(0, 600);
+
+      // NotAllowedError is the autoplay policy: the media is fine, the browser
+      // just wants a gesture. Anything else means the source itself failed, and
+      // the 'error' listener has already written a more useful message — don't
+      // clobber it with a misleading "press play".
+      if (err?.name === 'NotAllowedError') {
+        this._setStatus('Press play to start the record.');
+      }
+      this._syncButtons();
+    }
+  }
+
+  async _resume() {
+    if (this.current === -1 || this._busy) return;
+    const gen = this._gen;
+    const track = this._tracks[this.current];
+    this._setArm(this._progress(), { lift: true });
+    await this._rampSpin(rpmRate(track.rpm), 700);
+    if (gen !== this._gen) return;
+    this._setArm(this._progress(), { lift: false });
+    await this._startPlayback(gen);
+  }
+
+  _progress() {
+    const d = this.audio.duration;
+    return Number.isFinite(d) && d > 0 ? clamp(this.audio.currentTime / d, 0, 1) : 0;
+  }
+
+  _wireAudio() {
+    const a = this.audio;
+
+    a.addEventListener('play', () => {
+      this._crackleStart();
+      this._startTick();
+      this._syncButtons();
+    });
+
+    a.addEventListener('pause', () => {
+      this._crackle?.stop();
+      this._stopTick();
+      this._syncButtons();
+      // A pause that isn't part of a record change lifts the needle and lets
+      // the platter coast down, same as reaching for the cue lever.
+      if (!this._busy && !a.ended) {
+        this._setArm(this._progress(), { lift: true });
+        this._rampSpin(0, 900);
+      }
+    });
+
+    a.addEventListener('ended', async () => {
+      const gen = this._gen;
+      this._setArm('end', { lift: true });
+      await this._rampSpin(0, 1200);
+      if (gen !== this._gen) return;
+      this._setArm('rest', { lift: true });
+      this._syncButtons();
+
+      if (this.hasAttribute('autoadvance') && this._tracks.length > 1) {
+        this._select((this.current + 1) % this._tracks.length);
+      } else {
+        this._setStatus('Side finished.');
+      }
+    });
+
+    a.addEventListener('loadedmetadata', () => {
+      this.el.tDur.textContent = formatTime(a.duration);
+      this.el.scrub.setAttribute('aria-disabled', 'false');
+      this._syncButtons();
+    });
+
+    a.addEventListener('progress', () => this._paintBuffered());
+    a.addEventListener('timeupdate', () => this._paintProgress());
+
+    a.addEventListener('error', () => {
+      const track = this._tracks[this.current];
+      this._busy = false;
+      this._setStatus(
+        `Couldn't load ${track ? `"${track.title}"` : 'that track'}. Check the file path and that the server sends audio/mpeg.`,
+        true,
+      );
+      this._rampSpin(0, 500);
+      this._setArm('rest', { lift: true });
+      this._syncButtons();
+    });
+  }
+
+  _crackleStart() {
+    if (!this._crackleOn || !this._crackle) return;
+    // Surface noise sits well under the music and follows the volume slider.
+    this._crackle.start(this._volume * 0.5);
+  }
+
+  /* ---- per-frame tonearm tracking -------------------------------------- */
+
+  _startTick() {
+    this._stopTick();
+    const step = () => {
+      if (!this.audio.paused && !this._busy) {
+        this._setArm(this._progress(), { lift: false, tracking: true });
+      }
+      this._tick = requestAnimationFrame(step);
+    };
+    this._tick = requestAnimationFrame(step);
+  }
+
+  _stopTick() {
+    cancelAnimationFrame(this._tick);
+    this._tick = null;
+    if (this.el?.tonearm) this.el.tonearm.dataset.tracking = 'false';
+  }
+
+  /* ---- transport UI ---------------------------------------------------- */
+
+  _wireControls() {
+    const { playBtn, prev, next, crackleBtn, vol, scrub } = this.el;
+
+    playBtn.addEventListener('click', () => {
+      if (this.current === -1) return this._select(0);
+      if (this.audio.paused) this._resume(); else this.pause();
+    });
+
+    prev.addEventListener('click', () => this._step(-1));
+    next.addEventListener('click', () => this._step(1));
+
+    crackleBtn.addEventListener('click', () => {
+      this._crackleOn = !this._crackleOn;
+      crackleBtn.setAttribute('aria-pressed', String(this._crackleOn));
+      if (this._crackleOn && !this.audio.paused) this._crackleStart();
+      else this._crackle?.stop();
+    });
+
+    vol.addEventListener('input', () => {
+      this._volume = Number(vol.value);
+      this.audio.volume = this._volume;
+      this._crackle?.setLevel(this._volume * 0.5);
+    });
+
+    scrub.addEventListener('pointerdown', (e) => {
+      if (scrub.getAttribute('aria-disabled') === 'true') return;
+      this._dragging = true;
+      scrub.dataset.dragging = 'true';
+      scrub.setPointerCapture?.(e.pointerId);
+      this._seekFromPointer(e);
+      window.addEventListener('pointermove', this._onPointerMove);
+      window.addEventListener('pointerup', this._onPointerUp);
+    });
+
+    scrub.addEventListener('keydown', this._onKeyScrub);
+  }
+
+  _onPointerMove(e) { if (this._dragging) this._seekFromPointer(e); }
+
+  _onPointerUp() {
+    this._dragging = false;
+    this.el.scrub.dataset.dragging = 'false';
+    window.removeEventListener('pointermove', this._onPointerMove);
+    window.removeEventListener('pointerup', this._onPointerUp);
+  }
+
+  _seekFromPointer(e) {
+    const rect = this.el.scrub.getBoundingClientRect();
+    const ratio = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+    this._seekRatio(ratio);
+  }
+
+  _onKeyScrub(e) {
+    if (this.el.scrub.getAttribute('aria-disabled') === 'true') return;
+    const d = this.audio.duration;
+    if (!Number.isFinite(d)) return;
+
+    const jump = e.shiftKey ? 30 : 5;
+    let handled = true;
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowUp':   this.audio.currentTime = clamp(this.audio.currentTime + jump, 0, d); break;
+      case 'ArrowLeft':  case 'ArrowDown': this.audio.currentTime = clamp(this.audio.currentTime - jump, 0, d); break;
+      case 'Home': this.audio.currentTime = 0; break;
+      case 'End':  this.audio.currentTime = Math.max(0, d - 0.25); break;
+      default: handled = false;
+    }
+    if (handled) { e.preventDefault(); this._paintProgress(); }
+  }
+
+  _seekRatio(ratio) {
+    const d = this.audio.duration;
+    if (!Number.isFinite(d)) return;
+    this.audio.currentTime = ratio * d;
+    this._paintProgress();
+    // Jump the arm straight to the new groove instead of easing to it.
+    if (this.audio.paused) this._setArm(ratio, { lift: true });
+  }
+
+  _step(delta) {
+    if (!this._tracks.length) return;
+    const base = this.current === -1 ? 0 : this.current;
+    const next = (base + delta + this._tracks.length) % this._tracks.length;
+    this._select(next);
+  }
+
+  _paintProgress() {
+    const { played, knob, tCur, scrub } = this.el;
+    const p = this._progress();
+    const pct = `${(p * 100).toFixed(3)}%`;
+    played.style.width = pct;
+    knob.style.left = pct;
+    tCur.textContent = formatTime(this.audio.currentTime);
+    scrub.setAttribute('aria-valuenow', (p * 100).toFixed(1));
+    scrub.setAttribute('aria-valuetext',
+      `${formatTime(this.audio.currentTime)} of ${formatTime(this.audio.duration)}`);
+  }
+
+  _paintBuffered() {
+    const b = this.audio.buffered;
+    const d = this.audio.duration;
+    if (!b.length || !Number.isFinite(d) || d <= 0) return;
+    this.el.buffered.style.width = `${(b.end(b.length - 1) / d) * 100}%`;
+  }
+
+  _updateNowPlaying(track) {
+    this.el.npTitle.textContent = track.title;
+    this.el.npMeta.textContent = [track.artist, track.role, track.year]
+      .filter(Boolean).join(' · ') || 'On the deck';
+    this.el.tCur.textContent = '0:00';
+    this.el.tDur.textContent = '--:--';
+    this.el.played.style.width = '0%';
+    this.el.buffered.style.width = '0%';
+    this.el.knob.style.left = '0%';
+
+    // Reset every other sleeve back to "in the crate".
+    this.el.shelf.querySelectorAll('.sleeve').forEach((el) => {
+      if (el.dataset.index !== String(this.current)) el.dataset.state = '';
+    });
+
+    this.dispatchEvent(new CustomEvent('trackchange', {
+      detail: { index: this.current, track },
+      bubbles: true,
+    }));
+  }
+
+  _syncButtons() {
+    const { playBtn, prev, next } = this.el;
+    const has = this._tracks.length > 0;
+    const playing = has && !this.audio.paused;
+
+    playBtn.disabled = !has || this._busy;
+    prev.disabled = !has || this._tracks.length < 2 || this._busy;
+    next.disabled = !has || this._tracks.length < 2 || this._busy;
+
+    playBtn.innerHTML = playing ? ICONS.pause : ICONS.play;
+    playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+    playBtn.title = playing ? 'Pause' : 'Play';
+  }
+
+  _setStatus(message, isError = false) {
+    this.el.status.textContent = message;
+    this.el.status.dataset.error = String(isError);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* small utilities                                                             */
+/* -------------------------------------------------------------------------- */
+
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function rpmRate(rpm) {
+  const value = Number(rpm);
+  return Number.isFinite(value) && value > 0 ? value / BASE_RPM : 1;
+}
+
+function normaliseTrack(raw) {
+  return {
+    title: raw.title ?? 'Untitled',
+    artist: raw.artist ?? '',
+    role: raw.role ?? '',
+    year: raw.year ?? '',
+    src: raw.src ?? '',
+    sleeve: raw.sleeve ?? '',
+    // Default the record label to the sleeve art, centre-cropped by the CSS.
+    label: raw.label ?? raw.sleeve ?? '',
+    rpm: raw.rpm ?? 33.333,
+  };
+}
+
+/**
+ * If a framework set `.tracks` before the element upgraded, the value is sitting
+ * on the instance shadowing the prototype accessor. Move it through the setter.
+ */
+function upgradeProperty(el, prop) {
+  if (!Object.prototype.hasOwnProperty.call(el, prop)) return;
+  const value = el[prop];
+  delete el[prop];
+  el[prop] = value;
+}
+
+function escapeHTML(str) {
+  return String(str).replace(/[&<>"']/g, (c) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+}
+
+if (!customElements.get('vinyl-player')) {
+  customElements.define('vinyl-player', VinylPlayer);
+}
+
+
+
+
+/* ------------------------------------------------------------------------ *
+ * Demo audio, synthesised in the browser.
+ *
+ * The hosted page can't fetch anything, so rather than embedding megabytes of
+ * base64 WAV we generate the same short arpeggios the repo's placeholder
+ * script writes, and hand each one to the player as a data: URI. Real
+ * deployments just point the track's "src" at an MP3 file.
+ * ------------------------------------------------------------------------ */
+
+const RATE = 16000;
+const SECONDS = 9;
+
+function toneDataUri(root, degrees) {
+  const frames = RATE * SECONDS;
+  const noteLen = RATE * 0.75;
+  const bytes = new Uint8Array(44 + frames * 2);
+  const view = new DataView(bytes.buffer);
+
+  const ascii = (offset, text) => {
+    for (let i = 0; i < text.length; i += 1) view.setUint8(offset + i, text.charCodeAt(i));
+  };
+
+  ascii(0, 'RIFF');
+  view.setUint32(4, 36 + frames * 2, true);
+  ascii(8, 'WAVEfmt ');
+  view.setUint32(16, 16, true);        // PCM chunk size
+  view.setUint16(20, 1, true);         // PCM
+  view.setUint16(22, 1, true);         // mono
+  view.setUint32(24, RATE, true);
+  view.setUint32(28, RATE * 2, true);  // byte rate
+  view.setUint16(32, 2, true);         // block align
+  view.setUint16(34, 16, true);        // bits per sample
+  ascii(36, 'data');
+  view.setUint32(40, frames * 2, true);
+
+  for (let n = 0; n < frames; n += 1) {
+    const t = n / RATE;
+    const semitone = degrees[Math.floor(n / noteLen) % degrees.length];
+    const freq = root * Math.pow(2, semitone / 12);
+
+    const pos = (n % noteLen) / noteLen;
+    const env = Math.exp(-3.2 * pos);                       // per-note pluck
+    const fade = Math.min(1, t / 0.4, (SECONDS - t) / 0.6); // in / out
+
+    const v = Math.sin(2 * Math.PI * freq * t) * 0.55
+            + Math.sin(2 * Math.PI * freq * 2 * t) * 0.16
+            + Math.sin(2 * Math.PI * freq * 0.5 * t) * 0.22;
+
+    view.setInt16(44 + n * 2, Math.max(-1, Math.min(1, v * env * fade * 0.7)) * 32767, true);
+  }
+
+  let binary = '';
+  const CHUNK = 0x8000;   // btoa chokes on very large apply() argument lists
+  for (let i = 0; i < bytes.length; i += CHUNK) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+  }
+  return 'data:audio/wav;base64,' + btoa(binary);
+}
+
+const TRACKS = [
+  {
+    "title": "Northern Light",
+    "role": "Mix & Master",
+    "year": "2024",
+    "artist": "Placeholder Session",
+    "sleeve": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzEwMWEyYiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAwMDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIGZpbGw9InVybCgjZykiLz4KICA8Zz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI2NDAiIHI9IjE1MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTBhOTRmIiBzdHJva2Utb3BhY2l0eT0iMC45MCIgc3Ryb2tlLXdpZHRoPSIxMCIvPjxjaXJjbGUgY3g9IjMwMCIgY3k9IjY0MCIgcj0iMjEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNlOGUyZDQiIHN0cm9rZS1vcGFjaXR5PSIwLjgxIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI2NDAiIHI9IjI3NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZThlMmQ0IiBzdHJva2Utb3BhY2l0eT0iMC43MiIgc3Ryb2tlLXdpZHRoPSI4Ii8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iNjQwIiByPSIzMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UwYTk0ZiIgc3Ryb2tlLW9wYWNpdHk9IjAuNjMiIHN0cm9rZS13aWR0aD0iNyIvPjxjaXJjbGUgY3g9IjMwMCIgY3k9IjY0MCIgcj0iMzk4IiBmaWxsPSJub25lIiBzdHJva2U9IiNlOGUyZDQiIHN0cm9rZS1vcGFjaXR5PSIwLjU0IiBzdHJva2Utd2lkdGg9IjYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI2NDAiIHI9IjQ2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZThlMmQ0IiBzdHJva2Utb3BhY2l0eT0iMC40NSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iNjQwIiByPSI1MjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2UwYTk0ZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMzYiIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjMwMCIgY3k9IjY0MCIgcj0iNTg0IiBmaWxsPSJub25lIiBzdHJva2U9IiNlOGUyZDQiIHN0cm9rZS1vcGFjaXR5PSIwLjI3IiBzdHJva2Utd2lkdGg9IjMiLz48L2c+CiAgPHRleHQgeD0iNzYiIHk9IjEzMiIgZmlsbD0iI2U4ZTJkNCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiCiAgICAgICAgZm9udC1zaXplPSI0NiIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjYiPk5PUlRIRVJOIExJR0hUPC90ZXh0PgogIDx0ZXh0IHg9Ijc2IiB5PSIxODIiIGZpbGw9IiNlMGE5NGYiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsIEFyaWFsLCBzYW5zLXNlcmlmIgogICAgICAgIGZvbnQtc2l6ZT0iMjIiIGxldHRlci1zcGFjaW5nPSIxMCI+UExBQ0VIT0xERVIgQVJUV09SSzwvdGV4dD4KPC9zdmc+Cg==",
+    "tone": {
+      "root": 220,
+      "degrees": [
+        0,
+        4,
+        7,
+        11
+      ]
+    }
+  },
+  {
+    "title": "Dust & Echo",
+    "role": "Produced",
+    "year": "2024",
+    "artist": "Placeholder Session",
+    "sleeve": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJhMTQxMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAwMDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIGZpbGw9InVybCgjZykiLz4KICA8Zz48cmVjdCB4PSI5MCIgeT0iOTAiIHdpZHRoPSIxMDQiIGhlaWdodD0iMTA0IiBmaWxsPSIjZDQ2MTRhIiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48cmVjdCB4PSI3NzUiIHk9IjkwIiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjEwNCIgZmlsbD0iI2YwZTVkOCIgZmlsbC1vcGFjaXR5PSIwLjQ1Ii8+PHJlY3QgeD0iMjI3IiB5PSIyMjciIHdpZHRoPSIxMDQiIGhlaWdodD0iMTA0IiBmaWxsPSIjZjBlNWQ4IiBmaWxsLW9wYWNpdHk9IjAuNjUiLz48cmVjdCB4PSIzNjQiIHk9IjM2NCIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIxMDQiIGZpbGw9IiNkNDYxNGEiIGZpbGwtb3BhY2l0eT0iMC4yNSIvPjxyZWN0IHg9IjUwMSIgeT0iNTAxIiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjEwNCIgZmlsbD0iI2YwZTVkOCIgZmlsbC1vcGFjaXR5PSIwLjY1Ii8+PHJlY3QgeD0iNjM4IiB5PSI2MzgiIHdpZHRoPSIxMDQiIGhlaWdodD0iMTA0IiBmaWxsPSIjZDQ2MTRhIiBmaWxsLW9wYWNpdHk9IjAuMjUiLz48cmVjdCB4PSI5MCIgeT0iNzc1IiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjEwNCIgZmlsbD0iI2YwZTVkOCIgZmlsbC1vcGFjaXR5PSIwLjQ1Ii8+PHJlY3QgeD0iNzc1IiB5PSI3NzUiIHdpZHRoPSIxMDQiIGhlaWdodD0iMTA0IiBmaWxsPSIjZjBlNWQ4IiBmaWxsLW9wYWNpdHk9IjAuNjUiLz48L2c+CiAgPHRleHQgeD0iNzYiIHk9IjEzMiIgZmlsbD0iI2YwZTVkOCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiCiAgICAgICAgZm9udC1zaXplPSI0NiIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjYiPkRVU1QgJmFtcDsgRUNITzwvdGV4dD4KICA8dGV4dCB4PSI3NiIgeT0iMTgyIiBmaWxsPSIjZDQ2MTRhIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIKICAgICAgICBmb250LXNpemU9IjIyIiBsZXR0ZXItc3BhY2luZz0iMTAiPlBMQUNFSE9MREVSIEFSVFdPUks8L3RleHQ+Cjwvc3ZnPgo=",
+    "tone": {
+      "root": 174.61,
+      "degrees": [
+        0,
+        3,
+        7,
+        10
+      ]
+    }
+  },
+  {
+    "title": "Harbour Tape",
+    "role": "Recorded & Mixed",
+    "year": "2023",
+    "artist": "Placeholder Session",
+    "sleeve": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzBkMjExZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAwMDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIGZpbGw9InVybCgjZykiLz4KICA8Zz48cGF0aCBkPSJNIC0yMCAyMjAgcSAzMCAtMzQgNjAgMCBxIDMwIDM0IDYwIDAgcSAzMCAtMzQgNjAgMCBxIDMwIDM0IDYwIDAgcSAzMCAtMzQgNjAgMCBxIDMwIDM0IDYwIDAgcSAzMCAtMzQgNjAgMCBxIDMwIDM0IDYwIDAgcSAzMCAtMzQgNjAgMCBxIDMwIDM0IDYwIDAgcSAzMCAtMzQgNjAgMCBxIDMwIDM0IDYwIDAgcSAzMCAtMzQgNjAgMCBxIDMwIDM0IDYwIDAgcSAzMCAtMzQgNjAgMCBxIDMwIDM0IDYwIDAgcSAzMCAtMzQgNjAgMCBxIDMwIDM0IDYwIDAgcSAzMCAtMzQgNjAgMCBxIDMwIDM0IDYwIDAgcSAzMCAtMzQgNjAgMCBxIDMwIDM0IDYwIDAgcSAzMCAtMzQgNjAgMCBxIDMwIDM0IDYwIDAgcSAzMCAtMzQgNjAgMCBxIDMwIDM0IDYwIDAgcSAzMCAtMzQgNjAgMCBxIDMwIDM0IDYwIDAgcSAzMCAtMzQgNjAgMCBxIDMwIDM0IDYwIDAgcSAzMCAtMzQgNjAgMCBxIDMwIDM0IDYwIDAgcSAzMCAtMzQgNjAgMCBxIDMwIDM0IDYwIDAgcSAzMCAtMzQgNjAgMCBxIDMwIDM0IDYwIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U0ZWZlOCIgc3Ryb2tlLW9wYWNpdHk9IjAuMzEiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0gLTIwIDI4MiBxIDMwIC0zOSA2MCAwIHEgMzAgMzkgNjAgMCBxIDMwIC0zOSA2MCAwIHEgMzAgMzkgNjAgMCBxIDMwIC0zOSA2MCAwIHEgMzAgMzkgNjAgMCBxIDMwIC0zOSA2MCAwIHEgMzAgMzkgNjAgMCBxIDMwIC0zOSA2MCAwIHEgMzAgMzkgNjAgMCBxIDMwIC0zOSA2MCAwIHEgMzAgMzkgNjAgMCBxIDMwIC0zOSA2MCAwIHEgMzAgMzkgNjAgMCBxIDMwIC0zOSA2MCAwIHEgMzAgMzkgNjAgMCBxIDMwIC0zOSA2MCAwIHEgMzAgMzkgNjAgMCBxIDMwIC0zOSA2MCAwIHEgMzAgMzkgNjAgMCBxIDMwIC0zOSA2MCAwIHEgMzAgMzkgNjAgMCBxIDMwIC0zOSA2MCAwIHEgMzAgMzkgNjAgMCBxIDMwIC0zOSA2MCAwIHEgMzAgMzkgNjAgMCBxIDMwIC0zOSA2MCAwIHEgMzAgMzkgNjAgMCBxIDMwIC0zOSA2MCAwIHEgMzAgMzkgNjAgMCBxIDMwIC0zOSA2MCAwIHEgMzAgMzkgNjAgMCBxIDMwIC0zOSA2MCAwIHEgMzAgMzkgNjAgMCBxIDMwIC0zOSA2MCAwIHEgMzAgMzkgNjAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTRlZmU4IiBzdHJva2Utb3BhY2l0eT0iMC40MiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTSAtMjAgMzQ0IHEgMzAgLTQ0IDYwIDAgcSAzMCA0NCA2MCAwIHEgMzAgLTQ0IDYwIDAgcSAzMCA0NCA2MCAwIHEgMzAgLTQ0IDYwIDAgcSAzMCA0NCA2MCAwIHEgMzAgLTQ0IDYwIDAgcSAzMCA0NCA2MCAwIHEgMzAgLTQ0IDYwIDAgcSAzMCA0NCA2MCAwIHEgMzAgLTQ0IDYwIDAgcSAzMCA0NCA2MCAwIHEgMzAgLTQ0IDYwIDAgcSAzMCA0NCA2MCAwIHEgMzAgLTQ0IDYwIDAgcSAzMCA0NCA2MCAwIHEgMzAgLTQ0IDYwIDAgcSAzMCA0NCA2MCAwIHEgMzAgLTQ0IDYwIDAgcSAzMCA0NCA2MCAwIHEgMzAgLTQ0IDYwIDAgcSAzMCA0NCA2MCAwIHEgMzAgLTQ0IDYwIDAgcSAzMCA0NCA2MCAwIHEgMzAgLTQ0IDYwIDAgcSAzMCA0NCA2MCAwIHEgMzAgLTQ0IDYwIDAgcSAzMCA0NCA2MCAwIHEgMzAgLTQ0IDYwIDAgcSAzMCA0NCA2MCAwIHEgMzAgLTQ0IDYwIDAgcSAzMCA0NCA2MCAwIHEgMzAgLTQ0IDYwIDAgcSAzMCA0NCA2MCAwIHEgMzAgLTQ0IDYwIDAgcSAzMCA0NCA2MCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNGVmZTgiIHN0cm9rZS1vcGFjaXR5PSIwLjUzIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNIC0yMCA0MDYgcSAzMCAtNDkgNjAgMCBxIDMwIDQ5IDYwIDAgcSAzMCAtNDkgNjAgMCBxIDMwIDQ5IDYwIDAgcSAzMCAtNDkgNjAgMCBxIDMwIDQ5IDYwIDAgcSAzMCAtNDkgNjAgMCBxIDMwIDQ5IDYwIDAgcSAzMCAtNDkgNjAgMCBxIDMwIDQ5IDYwIDAgcSAzMCAtNDkgNjAgMCBxIDMwIDQ5IDYwIDAgcSAzMCAtNDkgNjAgMCBxIDMwIDQ5IDYwIDAgcSAzMCAtNDkgNjAgMCBxIDMwIDQ5IDYwIDAgcSAzMCAtNDkgNjAgMCBxIDMwIDQ5IDYwIDAgcSAzMCAtNDkgNjAgMCBxIDMwIDQ5IDYwIDAgcSAzMCAtNDkgNjAgMCBxIDMwIDQ5IDYwIDAgcSAzMCAtNDkgNjAgMCBxIDMwIDQ5IDYwIDAgcSAzMCAtNDkgNjAgMCBxIDMwIDQ5IDYwIDAgcSAzMCAtNDkgNjAgMCBxIDMwIDQ5IDYwIDAgcSAzMCAtNDkgNjAgMCBxIDMwIDQ5IDYwIDAgcSAzMCAtNDkgNjAgMCBxIDMwIDQ5IDYwIDAgcSAzMCAtNDkgNjAgMCBxIDMwIDQ5IDYwIDAgcSAzMCAtNDkgNjAgMCBxIDMwIDQ5IDYwIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U0ZWZlOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNjQiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0gLTIwIDQ2OCBxIDMwIC01NCA2MCAwIHEgMzAgNTQgNjAgMCBxIDMwIC01NCA2MCAwIHEgMzAgNTQgNjAgMCBxIDMwIC01NCA2MCAwIHEgMzAgNTQgNjAgMCBxIDMwIC01NCA2MCAwIHEgMzAgNTQgNjAgMCBxIDMwIC01NCA2MCAwIHEgMzAgNTQgNjAgMCBxIDMwIC01NCA2MCAwIHEgMzAgNTQgNjAgMCBxIDMwIC01NCA2MCAwIHEgMzAgNTQgNjAgMCBxIDMwIC01NCA2MCAwIHEgMzAgNTQgNjAgMCBxIDMwIC01NCA2MCAwIHEgMzAgNTQgNjAgMCBxIDMwIC01NCA2MCAwIHEgMzAgNTQgNjAgMCBxIDMwIC01NCA2MCAwIHEgMzAgNTQgNjAgMCBxIDMwIC01NCA2MCAwIHEgMzAgNTQgNjAgMCBxIDMwIC01NCA2MCAwIHEgMzAgNTQgNjAgMCBxIDMwIC01NCA2MCAwIHEgMzAgNTQgNjAgMCBxIDMwIC01NCA2MCAwIHEgMzAgNTQgNjAgMCBxIDMwIC01NCA2MCAwIHEgMzAgNTQgNjAgMCBxIDMwIC01NCA2MCAwIHEgMzAgNTQgNjAgMCBxIDMwIC01NCA2MCAwIHEgMzAgNTQgNjAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWZiOTlhIiBzdHJva2Utb3BhY2l0eT0iMC43NSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHBhdGggZD0iTSAtMjAgNTMwIHEgMzAgLTU5IDYwIDAgcSAzMCA1OSA2MCAwIHEgMzAgLTU5IDYwIDAgcSAzMCA1OSA2MCAwIHEgMzAgLTU5IDYwIDAgcSAzMCA1OSA2MCAwIHEgMzAgLTU5IDYwIDAgcSAzMCA1OSA2MCAwIHEgMzAgLTU5IDYwIDAgcSAzMCA1OSA2MCAwIHEgMzAgLTU5IDYwIDAgcSAzMCA1OSA2MCAwIHEgMzAgLTU5IDYwIDAgcSAzMCA1OSA2MCAwIHEgMzAgLTU5IDYwIDAgcSAzMCA1OSA2MCAwIHEgMzAgLTU5IDYwIDAgcSAzMCA1OSA2MCAwIHEgMzAgLTU5IDYwIDAgcSAzMCA1OSA2MCAwIHEgMzAgLTU5IDYwIDAgcSAzMCA1OSA2MCAwIHEgMzAgLTU5IDYwIDAgcSAzMCA1OSA2MCAwIHEgMzAgLTU5IDYwIDAgcSAzMCA1OSA2MCAwIHEgMzAgLTU5IDYwIDAgcSAzMCA1OSA2MCAwIHEgMzAgLTU5IDYwIDAgcSAzMCA1OSA2MCAwIHEgMzAgLTU5IDYwIDAgcSAzMCA1OSA2MCAwIHEgMzAgLTU5IDYwIDAgcSAzMCA1OSA2MCAwIHEgMzAgLTU5IDYwIDAgcSAzMCA1OSA2MCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNGVmZTgiIHN0cm9rZS1vcGFjaXR5PSIwLjY0IiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNIC0yMCA1OTIgcSAzMCAtNjQgNjAgMCBxIDMwIDY0IDYwIDAgcSAzMCAtNjQgNjAgMCBxIDMwIDY0IDYwIDAgcSAzMCAtNjQgNjAgMCBxIDMwIDY0IDYwIDAgcSAzMCAtNjQgNjAgMCBxIDMwIDY0IDYwIDAgcSAzMCAtNjQgNjAgMCBxIDMwIDY0IDYwIDAgcSAzMCAtNjQgNjAgMCBxIDMwIDY0IDYwIDAgcSAzMCAtNjQgNjAgMCBxIDMwIDY0IDYwIDAgcSAzMCAtNjQgNjAgMCBxIDMwIDY0IDYwIDAgcSAzMCAtNjQgNjAgMCBxIDMwIDY0IDYwIDAgcSAzMCAtNjQgNjAgMCBxIDMwIDY0IDYwIDAgcSAzMCAtNjQgNjAgMCBxIDMwIDY0IDYwIDAgcSAzMCAtNjQgNjAgMCBxIDMwIDY0IDYwIDAgcSAzMCAtNjQgNjAgMCBxIDMwIDY0IDYwIDAgcSAzMCAtNjQgNjAgMCBxIDMwIDY0IDYwIDAgcSAzMCAtNjQgNjAgMCBxIDMwIDY0IDYwIDAgcSAzMCAtNjQgNjAgMCBxIDMwIDY0IDYwIDAgcSAzMCAtNjQgNjAgMCBxIDMwIDY0IDYwIDAgcSAzMCAtNjQgNjAgMCBxIDMwIDY0IDYwIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U0ZWZlOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNTMiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0gLTIwIDY1NCBxIDMwIC02OSA2MCAwIHEgMzAgNjkgNjAgMCBxIDMwIC02OSA2MCAwIHEgMzAgNjkgNjAgMCBxIDMwIC02OSA2MCAwIHEgMzAgNjkgNjAgMCBxIDMwIC02OSA2MCAwIHEgMzAgNjkgNjAgMCBxIDMwIC02OSA2MCAwIHEgMzAgNjkgNjAgMCBxIDMwIC02OSA2MCAwIHEgMzAgNjkgNjAgMCBxIDMwIC02OSA2MCAwIHEgMzAgNjkgNjAgMCBxIDMwIC02OSA2MCAwIHEgMzAgNjkgNjAgMCBxIDMwIC02OSA2MCAwIHEgMzAgNjkgNjAgMCBxIDMwIC02OSA2MCAwIHEgMzAgNjkgNjAgMCBxIDMwIC02OSA2MCAwIHEgMzAgNjkgNjAgMCBxIDMwIC02OSA2MCAwIHEgMzAgNjkgNjAgMCBxIDMwIC02OSA2MCAwIHEgMzAgNjkgNjAgMCBxIDMwIC02OSA2MCAwIHEgMzAgNjkgNjAgMCBxIDMwIC02OSA2MCAwIHEgMzAgNjkgNjAgMCBxIDMwIC02OSA2MCAwIHEgMzAgNjkgNjAgMCBxIDMwIC02OSA2MCAwIHEgMzAgNjkgNjAgMCBxIDMwIC02OSA2MCAwIHEgMzAgNjkgNjAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTRlZmU4IiBzdHJva2Utb3BhY2l0eT0iMC40MiIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTSAtMjAgNzE2IHEgMzAgLTc0IDYwIDAgcSAzMCA3NCA2MCAwIHEgMzAgLTc0IDYwIDAgcSAzMCA3NCA2MCAwIHEgMzAgLTc0IDYwIDAgcSAzMCA3NCA2MCAwIHEgMzAgLTc0IDYwIDAgcSAzMCA3NCA2MCAwIHEgMzAgLTc0IDYwIDAgcSAzMCA3NCA2MCAwIHEgMzAgLTc0IDYwIDAgcSAzMCA3NCA2MCAwIHEgMzAgLTc0IDYwIDAgcSAzMCA3NCA2MCAwIHEgMzAgLTc0IDYwIDAgcSAzMCA3NCA2MCAwIHEgMzAgLTc0IDYwIDAgcSAzMCA3NCA2MCAwIHEgMzAgLTc0IDYwIDAgcSAzMCA3NCA2MCAwIHEgMzAgLTc0IDYwIDAgcSAzMCA3NCA2MCAwIHEgMzAgLTc0IDYwIDAgcSAzMCA3NCA2MCAwIHEgMzAgLTc0IDYwIDAgcSAzMCA3NCA2MCAwIHEgMzAgLTc0IDYwIDAgcSAzMCA3NCA2MCAwIHEgMzAgLTc0IDYwIDAgcSAzMCA3NCA2MCAwIHEgMzAgLTc0IDYwIDAgcSAzMCA3NCA2MCAwIHEgMzAgLTc0IDYwIDAgcSAzMCA3NCA2MCAwIHEgMzAgLTc0IDYwIDAgcSAzMCA3NCA2MCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNGVmZTgiIHN0cm9rZS1vcGFjaXR5PSIwLjMxIiBzdHJva2Utd2lkdGg9IjMiLz48L2c+CiAgPHRleHQgeD0iNzYiIHk9IjEzMiIgZmlsbD0iI2U0ZWZlOCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiCiAgICAgICAgZm9udC1zaXplPSI0NiIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9IjYiPkhBUkJPVVIgVEFQRTwvdGV4dD4KICA8dGV4dCB4PSI3NiIgeT0iMTgyIiBmaWxsPSIjNWZiOTlhIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIKICAgICAgICBmb250LXNpemU9IjIyIiBsZXR0ZXItc3BhY2luZz0iMTAiPlBMQUNFSE9MREVSIEFSVFdPUks8L3RleHQ+Cjwvc3ZnPgo=",
+    "tone": {
+      "root": 196,
+      "degrees": [
+        0,
+        5,
+        7,
+        12
+      ]
+    }
+  },
+  {
+    "title": "Slow Transit",
+    "role": "Mix",
+    "year": "2023",
+    "artist": "Placeholder Session",
+    "sleeve": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFiMTYyNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAwMDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIGZpbGw9InVybCgjZykiLz4KICA8Zz48cmVjdCB4PSI5NiIgeT0iNTMwIiB3aWR0aD0iNzQiIGhlaWdodD0iNDMwIiByeD0iMzciIGZpbGw9IiNlY2U3ZjMiIGZpbGwtb3BhY2l0eT0iMC40MCIvPjxyZWN0IHg9IjIxOCIgeT0iMjYwIiB3aWR0aD0iNzQiIGhlaWdodD0iNzAwIiByeD0iMzciIGZpbGw9IiNlY2U3ZjMiIGZpbGwtb3BhY2l0eT0iMC40MCIvPjxyZWN0IHg9IjM0MCIgeT0iNzEwIiB3aWR0aD0iNzQiIGhlaWdodD0iMjUwIiByeD0iMzciIGZpbGw9IiNlY2U3ZjMiIGZpbGwtb3BhY2l0eT0iMC40MCIvPjxyZWN0IHg9IjQ2MiIgeT0iMTMwIiB3aWR0aD0iNzQiIGhlaWdodD0iODMwIiByeD0iMzciIGZpbGw9IiM5YTdmZDEiIGZpbGwtb3BhY2l0eT0iMC44NSIvPjxyZWN0IHg9IjU4NCIgeT0iNTgwIiB3aWR0aD0iNzQiIGhlaWdodD0iMzgwIiByeD0iMzciIGZpbGw9IiNlY2U3ZjMiIGZpbGwtb3BhY2l0eT0iMC40MCIvPjxyZWN0IHg9IjcwNiIgeT0iMzUwIiB3aWR0aD0iNzQiIGhlaWdodD0iNjEwIiByeD0iMzciIGZpbGw9IiNlY2U3ZjMiIGZpbGwtb3BhY2l0eT0iMC40MCIvPjxyZWN0IHg9IjgyOCIgeT0iNjYwIiB3aWR0aD0iNzQiIGhlaWdodD0iMzAwIiByeD0iMzciIGZpbGw9IiNlY2U3ZjMiIGZpbGwtb3BhY2l0eT0iMC40MCIvPjwvZz4KICA8dGV4dCB4PSI3NiIgeT0iMTMyIiBmaWxsPSIjZWNlN2YzIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIKICAgICAgICBmb250LXNpemU9IjQ2IiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iNiI+U0xPVyBUUkFOU0lUPC90ZXh0PgogIDx0ZXh0IHg9Ijc2IiB5PSIxODIiIGZpbGw9IiM5YTdmZDEiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsIEFyaWFsLCBzYW5zLXNlcmlmIgogICAgICAgIGZvbnQtc2l6ZT0iMjIiIGxldHRlci1zcGFjaW5nPSIxMCI+UExBQ0VIT0xERVIgQVJUV09SSzwvdGV4dD4KPC9zdmc+Cg==",
+    "tone": {
+      "root": 146.83,
+      "degrees": [
+        0,
+        3,
+        7,
+        14
+      ]
+    }
+  },
+  {
+    "title": "Paper Radio",
+    "role": "Master",
+    "year": "2022",
+    "artist": "Placeholder Session",
+    "sleeve": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzI0MWYxMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAwMDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIGZpbGw9InVybCgjZykiLz4KICA8Zz48Y2lyY2xlIGN4PSI1MTIiIGN5PSI1MTIiIHI9IjMzMCIgZmlsbD0iI2Q5YzE0ZiIgZmlsbC1vcGFjaXR5PSIwLjkiLz48Y2lyY2xlIGN4PSI1MTIiIGN5PSI1MTIiIHI9IjYwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGVmZTAiIHN0cm9rZS1vcGFjaXR5PSIwLjUiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjUxMiIgY3k9IjUxMiIgcj0iMTAyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGVmZTAiIHN0cm9rZS1vcGFjaXR5PSIwLjUiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjUxMiIgY3k9IjUxMiIgcj0iMTQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGVmZTAiIHN0cm9rZS1vcGFjaXR5PSIwLjUiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjUxMiIgY3k9IjUxMiIgcj0iMTg2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGVmZTAiIHN0cm9rZS1vcGFjaXR5PSIwLjUiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjUxMiIgY3k9IjUxMiIgcj0iMjI4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGVmZTAiIHN0cm9rZS1vcGFjaXR5PSIwLjUiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjUxMiIgY3k9IjUxMiIgcj0iMjcwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGVmZTAiIHN0cm9rZS1vcGFjaXR5PSIwLjUiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjUxMiIgY3k9IjUxMiIgcj0iMzEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGVmZTAiIHN0cm9rZS1vcGFjaXR5PSIwLjUiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjUxMiIgY3k9IjUxMiIgcj0iMzU0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGVmZTAiIHN0cm9rZS1vcGFjaXR5PSIwLjUiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjUxMiIgY3k9IjUxMiIgcj0iMzk2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGVmZTAiIHN0cm9rZS1vcGFjaXR5PSIwLjUiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjUxMiIgY3k9IjUxMiIgcj0iNDM4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGVmZTAiIHN0cm9rZS1vcGFjaXR5PSIwLjUiIHN0cm9rZS13aWR0aD0iMiIvPjwvZz4KICA8dGV4dCB4PSI3NiIgeT0iMTMyIiBmaWxsPSIjZjRlZmUwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIKICAgICAgICBmb250LXNpemU9IjQ2IiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iNiI+UEFQRVIgUkFESU88L3RleHQ+CiAgPHRleHQgeD0iNzYiIHk9IjE4MiIgZmlsbD0iI2Q5YzE0ZiIgZm9udC1mYW1pbHk9IkhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiCiAgICAgICAgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjEwIj5QTEFDRUhPTERFUiBBUlRXT1JLPC90ZXh0Pgo8L3N2Zz4K",
+    "tone": {
+      "root": 261.63,
+      "degrees": [
+        0,
+        4,
+        9,
+        12
+      ]
+    }
+  },
+  {
+    "title": "Low Ceiling",
+    "role": "Produced & Mixed",
+    "year": "2022",
+    "artist": "Placeholder Session",
+    "sleeve": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE0MTgxYyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAwMDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIGZpbGw9InVybCgjZykiLz4KICA8Zz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTAyNCIgaGVpZ2h0PSI1MTIiIGZpbGw9IiNlNmVhZWUiIGZpbGwtb3BhY2l0eT0iMC4wOCIvPjxyZWN0IHg9IjE0MCIgeT0iMjAwIiB3aWR0aD0iNzQ0IiBoZWlnaHQ9IjgiIGZpbGw9IiM3ZTk3YWQiLz48Y2lyY2xlIGN4PSI1MTIiIGN5PSI2NDAiIHI9IjIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTZlYWVlIiBzdHJva2Utb3BhY2l0eT0iMC41NSIgc3Ryb2tlLXdpZHRoPSIzIi8+PGNpcmNsZSBjeD0iNTEyIiBjeT0iNjQwIiByPSI5NiIgZmlsbD0iIzdlOTdhZCIgZmlsbC1vcGFjaXR5PSIwLjg1Ii8+PC9nPgogIDx0ZXh0IHg9Ijc2IiB5PSIxMzIiIGZpbGw9IiNlNmVhZWUiIGZvbnQtZmFtaWx5PSJIZWx2ZXRpY2EsIEFyaWFsLCBzYW5zLXNlcmlmIgogICAgICAgIGZvbnQtc2l6ZT0iNDYiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSI2Ij5MT1cgQ0VJTElORzwvdGV4dD4KICA8dGV4dCB4PSI3NiIgeT0iMTgyIiBmaWxsPSIjN2U5N2FkIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIKICAgICAgICBmb250LXNpemU9IjIyIiBsZXR0ZXItc3BhY2luZz0iMTAiPlBMQUNFSE9MREVSIEFSVFdPUks8L3RleHQ+Cjwvc3ZnPgo=",
+    "tone": {
+      "root": 130.81,
+      "degrees": [
+        0,
+        7,
+        10,
+        15
+      ]
+    }
+  }
+];
+
+document.querySelector('vinyl-player').tracks = TRACKS.map(({ tone, ...track }) => ({
+  ...track,
+  src: toneDataUri(tone.root, tone.degrees),
+}));
+</script>

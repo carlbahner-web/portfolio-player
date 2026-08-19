@@ -1,0 +1,426 @@
+<title>Player Asset Spec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Space+Mono:wght@400;700&display=swap">
+
+<style>
+/* Light is the base palette; the dark block redefines only tokens, guarded so
+   an explicit light choice still wins over a dark OS setting. */
+:root {
+  --ground:   #f7f4ef;
+  --surface:  #ffffff;
+  --sunk:     #efeae2;
+  --line:     #e3dbd0;
+  --line-2:   #cfc4b5;
+  --ink:      #191512;
+  --ink-dim:  #6d6157;
+  --ink-mute: #94897c;
+  --accent:   #a8551a;
+  --accent-soft: #f3e6d8;
+  --ok:       #3f6b46;
+  --warn:     #8a5a12;
+
+  --display: "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --mono: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground:   #100e0c;
+    --surface:  #17130f;
+    --sunk:     #1d1813;
+    --line:     #2b241c;
+    --line-2:   #3d3428;
+    --ink:      #ece6dc;
+    --ink-dim:  #a2988a;
+    --ink-mute: #7d7263;
+    --accent:   #d8873f;
+    --accent-soft: #2a1e12;
+    --ok:       #7fae86;
+    --warn:     #d1a052;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground:   #100e0c;
+  --surface:  #17130f;
+  --sunk:     #1d1813;
+  --line:     #2b241c;
+  --line-2:   #3d3428;
+  --ink:      #ece6dc;
+  --ink-dim:  #a2988a;
+  --ink-mute: #7d7263;
+  --accent:   #d8873f;
+  --accent-soft: #2a1e12;
+  --ok:       #7fae86;
+  --warn:     #d1a052;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: clamp(26px, 5vw, 60px) clamp(18px, 5vw, 48px) 88px;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 15.5px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  width: min(1020px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(34px, 5vw, 54px);
+}
+
+/* ---- header ------------------------------------------------------------ */
+
+header { display: flex; flex-direction: column; gap: 12px; max-width: 64ch; }
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 800;
+  letter-spacing: -0.033em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.lede { margin: 0; color: var(--ink-dim); font-size: clamp(15.5px, 2vw, 17px); text-wrap: pretty; }
+
+/* ---- sections ---------------------------------------------------------- */
+
+section { display: flex; flex-direction: column; gap: 18px; }
+
+.sec-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; }
+
+.sec-key {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--ground);
+  background: var(--ink);
+  border-radius: 3px;
+  padding: 3px 8px;
+  flex: none;
+}
+
+.sec-head h2 { margin: 0; font-size: clamp(19px, 2.6vw, 24px); font-weight: 600; letter-spacing: -0.02em; }
+
+.sec-note { margin: 0; margin-left: auto; font-size: 13px; color: var(--ink-mute); text-align: right; }
+
+/* ---- tables ------------------------------------------------------------ */
+
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+
+table { border-collapse: collapse; width: 100%; min-width: 620px; }
+
+th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:last-child td { border-bottom: none; }
+
+th {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  background: var(--sunk);
+  white-space: nowrap;
+}
+
+td.asset { font-weight: 600; white-space: nowrap; }
+td.spec { font-family: var(--mono); font-size: 12.5px; color: var(--ink-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.why { color: var(--ink-dim); font-size: 14px; }
+
+.count { color: var(--ink-mute); font-weight: 400; font-size: 13px; }
+
+.opt {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--warn);
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 1px 4px;
+  margin-left: 7px;
+  vertical-align: 2px;
+}
+
+/* ---- diagram ----------------------------------------------------------- */
+
+.figure {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.15fr) minmax(240px, 1fr);
+  gap: clamp(20px, 4vw, 40px);
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: clamp(18px, 3vw, 30px);
+}
+
+@media (max-width: 680px) { .figure { grid-template-columns: 1fr; } }
+
+.figure svg { width: 100%; height: auto; display: block; }
+
+.dims { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+
+.dims li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 8px 0;
+  border-bottom: 1px dotted var(--line-2);
+  font-size: 13.5px;
+}
+.dims li:last-child { border-bottom: none; }
+
+.dims b { font-family: var(--mono); font-size: 12.5px; font-weight: 400; color: var(--ink-dim); font-variant-numeric: tabular-nums; text-align: right; }
+
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; vertical-align: 0; }
+
+/* ---- callout ----------------------------------------------------------- */
+
+.gotchas { background: var(--accent-soft); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: clamp(20px, 3vw, 28px); display: flex; flex-direction: column; gap: 16px; }
+.gotchas h2 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; }
+.gotchas ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; }
+.gotchas li { color: var(--ink-dim); font-size: 14.5px; }
+.gotchas strong { color: var(--ink); font-weight: 600; }
+
+/* ---- tokens ------------------------------------------------------------ */
+
+.tokens { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.token { background: var(--surface); padding: 13px 16px; display: flex; flex-direction: column; gap: 2px; }
+.token code { font-family: var(--mono); font-size: 12.5px; color: var(--accent); }
+.token span { font-size: 13px; color: var(--ink-dim); }
+
+code { font-family: var(--mono); font-size: 0.88em; }
+
+.inline-code { background: var(--sunk); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; color: var(--ink); }
+
+footer { border-top: 1px solid var(--line); padding-top: 22px; color: var(--ink-dim); font-size: 14px; }
+footer strong { color: var(--ink); font-weight: 600; }
+</style>
+
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Portfolio player · production spec</p>
+    <h1>What to make, and how big</h1>
+    <p class="lede">
+      Everything the record player needs in order to be yours. Only the two
+      items in group A are wired up today — the rest of the deck is drawn in
+      CSS, so B needs image slots adding before those files have anywhere to go.
+    </p>
+  </header>
+
+  <!-- ------------------------------------------------------------------ -->
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-key">A</span>
+      <h2>Per-track artwork</h2>
+      <p class="sec-note">Ready now — no code changes</p>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Asset</th><th>Size &amp; format</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="asset">Sleeve <span class="count">× one per track</span></td>
+            <td class="spec">1500 × 1500 sq<br>1200 minimum<br>JPG / PNG / WebP / SVG</td>
+            <td class="why">Shown at roughly 150px in the crate, so fine detail and
+              small type won't survive. Also the source for the record label unless
+              you supply one.</td>
+          </tr>
+          <tr>
+            <td class="asset">Record label <span class="opt">optional</span></td>
+            <td class="spec">800 × 800 sq<br>PNG / SVG</td>
+            <td class="why">Square file, art composed to read inside a circle.
+              Worth doing — the default is a blunt centre-crop of the sleeve.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------------ -->
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-key">B</span>
+      <h2>Hardware &amp; chrome</h2>
+      <p class="sec-note">Needs image slots adding</p>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Asset</th><th>Size &amp; format</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="asset">Plinth surface</td>
+            <td class="spec">1600 × 1312<br>aspect 1 : 0.82<br>JPG / PNG</td>
+            <td class="why">The turntable body — the largest visible surface on
+              the page. Wood, brushed metal, paper, whatever your brand is.</td>
+          </tr>
+          <tr>
+            <td class="asset">Slipmat</td>
+            <td class="spec">1024 × 1024 sq<br>circular art, transparent corners<br>PNG / SVG</td>
+            <td class="why">Sits on the platter under the record. Keep the middle
+              4% clear for the spindle.</td>
+          </tr>
+          <tr>
+            <td class="asset">Brand mark</td>
+            <td class="spec">SVG preferred<br>transparent, single colour</td>
+            <td class="why">Replaces the <span class="inline-code">33⅓ RPM</span>
+              badge on the plinth. Horizontal lockup works best.</td>
+          </tr>
+          <tr>
+            <td class="asset">Transport icons <span class="count">× 6</span></td>
+            <td class="spec">24 × 24 SVG<br>filled paths, single colour</td>
+            <td class="why">Play, pause, previous, next, volume, surface-noise.
+              They inherit colour from the theme, so don't bake fills in.</td>
+          </tr>
+          <tr>
+            <td class="asset">Vinyl surface <span class="opt">optional</span></td>
+            <td class="spec">1024 × 1024 sq<br>circular, centred<br>PNG</td>
+            <td class="why">Only if you want coloured, marbled or splatter vinyl
+              instead of black. It rotates, so it must be dead-centred.</td>
+          </tr>
+          <tr>
+            <td class="asset">Tonearm <span class="opt">optional</span></td>
+            <td class="spec">layered SVG</td>
+            <td class="why">Five parts that rotate as one group. Possible, but
+              only worth it if you're matching a specific deck.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------------ -->
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-key">C</span>
+      <h2>Colour &amp; type</h2>
+      <p class="sec-note">No files — just values</p>
+    </div>
+
+    <div class="tokens">
+      <div class="token"><code>--pp-accent</code><span>Needle-drop accent: progress, active buttons</span></div>
+      <div class="token"><code>--pp-bg</code><span>Component background</span></div>
+      <div class="token"><code>--pp-panel</code><span>Transport panel</span></div>
+      <div class="token"><code>--pp-line</code><span>Hairlines and borders</span></div>
+      <div class="token"><code>--pp-text</code><span>Primary text</span></div>
+      <div class="token"><code>--pp-muted</code><span>Secondary text</span></div>
+      <div class="token"><code>--pp-plinth-1 / -2</code><span>Plinth gradient, light → dark</span></div>
+      <div class="token"><code>--pp-vinyl-1 / -2</code><span>Vinyl gradient, land → edge</span></div>
+      <div class="token"><code>--pp-radius</code><span>Corner radius throughout</span></div>
+      <div class="token"><code>--pp-font</code><span>Typeface for the whole component</span></div>
+      <div class="token"><code>--pp-label-zoom</code><span>Label crop; set to 1 for dedicated label art</span></div>
+      <div class="token"><code>--arm-rest / -start / -end</code><span>Tonearm angles — geometry, not brand</span></div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------------ -->
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-key">REF</span>
+      <h2>How the parts sit together</h2>
+      <p class="sec-note">All sizes as % of plinth width</p>
+    </div>
+
+    <div class="figure">
+      <svg viewBox="0 0 100 82" role="img" aria-label="Top-down schematic of the turntable showing the platter, record, label and spindle hole as proportions of the plinth width, with two clear zones marked for branding.">
+        <!-- plinth -->
+        <rect x="0.5" y="0.5" width="99" height="81" rx="3"
+              fill="var(--sunk)" stroke="var(--line-2)" stroke-width="0.7"/>
+
+        <!-- branding-safe zones -->
+        <rect x="5" y="67" width="52" height="11" rx="1.5"
+              fill="var(--accent)" opacity="0.13"/>
+        <rect x="67" y="4" width="28" height="15" rx="1.5"
+              fill="var(--accent)" opacity="0.13"/>
+
+        <!-- platter / slipmat -->
+        <circle cx="35" cy="36" r="29" fill="var(--ground)" stroke="var(--line-2)" stroke-width="0.5"/>
+        <!-- record -->
+        <circle cx="35" cy="36" r="28.15" fill="var(--ink)" opacity="0.82"/>
+        <!-- label -->
+        <circle cx="35" cy="36" r="10.7" fill="var(--accent)"/>
+        <!-- spindle hole -->
+        <circle cx="35" cy="36" r="1.7" fill="var(--surface)"/>
+
+        <!-- tonearm, schematic -->
+        <line x1="85" y1="26" x2="60.1" y2="72.8"
+              stroke="var(--ink-mute)" stroke-width="1.1" stroke-linecap="round"/>
+        <circle cx="85" cy="26" r="2.6" fill="var(--ink-mute)"/>
+        <circle cx="60.1" cy="72.8" r="1.9" fill="var(--ink-mute)"/>
+
+        <!-- width rule -->
+        <line x1="0.5" y1="79.4" x2="99.5" y2="79.4" stroke="var(--ink-mute)" stroke-width="0.4"/>
+        <text x="50" y="78.4" text-anchor="middle" fill="var(--ink-mute)"
+              font-family="Space Mono, monospace" font-size="3.1">100% — plinth width</text>
+      </svg>
+
+      <ul class="dims">
+        <li><span><i class="swatch" style="background:var(--sunk); outline:1px solid var(--line-2)"></i>Plinth</span><b>1 : 0.82</b></li>
+        <li><span><i class="swatch" style="background:var(--ground); outline:1px solid var(--line-2)"></i>Platter / slipmat</span><b>58.0%</b></li>
+        <li><span><i class="swatch" style="background:var(--ink); opacity:.82"></i>Record</span><b>56.3%</b></li>
+        <li><span><i class="swatch" style="background:var(--accent)"></i>Label</span><b>21.4%</b></li>
+        <li><span><i class="swatch" style="background:var(--surface); outline:1px solid var(--line-2)"></i>Spindle hole</span><b>3.4%</b></li>
+        <li><span><i class="swatch" style="background:var(--accent); opacity:.3"></i>Clear for branding</span><b>2 zones</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------------ -->
+
+  <div class="gotchas">
+    <h2>Three things that will save you rework</h2>
+    <ol>
+      <li><strong>The label gets a hole punched through it.</strong> The spindle
+        hole is about 16% of the label's width, dead centre. A logo centred on
+        the label will lose its middle.</li>
+      <li><strong>By default the label is just a centre-crop of the sleeve</strong>
+        — the middle 53%, zoomed 1.9×. Either compose your sleeves so the centre
+        works as a label, or send proper label art and I'll switch the crop off.</li>
+      <li><strong>The slipmat is mostly hidden.</strong> The record covers all but
+        a 5px ring of it. You see it on the empty deck and during record swaps.
+        Say the word and I'll shrink the record slightly so more mat shows.</li>
+    </ol>
+  </div>
+
+  <footer>
+    <strong>Send A whenever it's ready</strong> — sleeves and labels drop straight
+    into the track list and need nothing from me. For B, tell me which pieces you
+    actually want as artwork versus just re-coloured, and I'll add the slots
+    before the files arrive.
+  </footer>
+
+</div>

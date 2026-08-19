@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio Player — demo</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      padding: clamp(20px, 5vw, 64px);
+      background: #0a0908;
+      color: #ece6dc;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, sans-serif;
+      display: flex;
+      justify-content: center;
+    }
+    main { width: min(1180px, 100%); }
+    h1 {
+      font-size: clamp(24px, 4vw, 38px);
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+    }
+    p.lede { margin: 0 0 28px; color: #8f8578; max-width: 62ch; line-height: 1.55; }
+    code { background: #1c1916; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    footer { margin-top: 28px; color: #6f675d; font-size: 13px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Portfolio Player</h1>
+    <p class="lede">
+      Pick a sleeve. The record slides out, travels to the deck, the platter spins
+      up and the needle drops. Placeholder artwork and tones — swap in your own
+      sleeves and 320kbps MP3s via <code>tracks.json</code>.
+    </p>
+
+    <vinyl-player src="tracks.json" heading="Selected Work"></vinyl-player>
+
+    <footer>
+      Demo audio is short synthesised WAV so the repo stays small.
+      Regenerate with <code>python3 tools/make-placeholders.py</code>.
+    </footer>
+  </main>
+
+  <script type="module" src="src/vinyl-player.js"></script>
+</body>
+</html>

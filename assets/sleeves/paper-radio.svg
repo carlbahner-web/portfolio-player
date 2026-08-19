@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#241f10"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#g)"/>
+  <g><circle cx="512" cy="512" r="330" fill="#d9c14f" fill-opacity="0.9"/><circle cx="512" cy="512" r="60" fill="none" stroke="#f4efe0" stroke-opacity="0.5" stroke-width="2"/><circle cx="512" cy="512" r="102" fill="none" stroke="#f4efe0" stroke-opacity="0.5" stroke-width="2"/><circle cx="512" cy="512" r="144" fill="none" stroke="#f4efe0" stroke-opacity="0.5" stroke-width="2"/><circle cx="512" cy="512" r="186" fill="none" stroke="#f4efe0" stroke-opacity="0.5" stroke-width="2"/><circle cx="512" cy="512" r="228" fill="none" stroke="#f4efe0" stroke-opacity="0.5" stroke-width="2"/><circle cx="512" cy="512" r="270" fill="none" stroke="#f4efe0" stroke-opacity="0.5" stroke-width="2"/><circle cx="512" cy="512" r="312" fill="none" stroke="#f4efe0" stroke-opacity="0.5" stroke-width="2"/><circle cx="512" cy="512" r="354" fill="none" stroke="#f4efe0" stroke-opacity="0.5" stroke-width="2"/><circle cx="512" cy="512" r="396" fill="none" stroke="#f4efe0" stroke-opacity="0.5" stroke-width="2"/><circle cx="512" cy="512" r="438" fill="none" stroke="#f4efe0" stroke-opacity="0.5" stroke-width="2"/></g>
+  <text x="76" y="132" fill="#f4efe0" font-family="Helvetica, Arial, sans-serif"
+        font-size="46" font-weight="700" letter-spacing="6">PAPER RADIO</text>
+  <text x="76" y="182" fill="#d9c14f" font-family="Helvetica, Arial, sans-serif"
+        font-size="22" letter-spacing="10">PLACEHOLDER ARTWORK</text>
+</svg>

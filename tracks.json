@@ -1,0 +1,52 @@
+{
+  "tracks": [
+    {
+      "title": "Northern Light",
+      "artist": "Placeholder Session",
+      "role": "Mix & Master",
+      "year": "2024",
+      "src": "assets/audio/northern-light.wav",
+      "sleeve": "assets/sleeves/northern-light.svg"
+    },
+    {
+      "title": "Dust & Echo",
+      "artist": "Placeholder Session",
+      "role": "Produced",
+      "year": "2024",
+      "src": "assets/audio/dust-and-echo.wav",
+      "sleeve": "assets/sleeves/dust-and-echo.svg"
+    },
+    {
+      "title": "Harbour Tape",
+      "artist": "Placeholder Session",
+      "role": "Recorded & Mixed",
+      "year": "2023",
+      "src": "assets/audio/harbour-tape.wav",
+      "sleeve": "assets/sleeves/harbour-tape.svg"
+    },
+    {
+      "title": "Slow Transit",
+      "artist": "Placeholder Session",
+      "role": "Mix",
+      "year": "2023",
+      "src": "assets/audio/slow-transit.wav",
+      "sleeve": "assets/sleeves/slow-transit.svg"
+    },
+    {
+      "title": "Paper Radio",
+      "artist": "Placeholder Session",
+      "role": "Master",
+      "year": "2022",
+      "src": "assets/audio/paper-radio.wav",
+      "sleeve": "assets/sleeves/paper-radio.svg"
+    },
+    {
+      "title": "Low Ceiling",
+      "artist": "Placeholder Session",
+      "role": "Produced & Mixed",
+      "year": "2022",
+      "src": "assets/audio/low-ceiling.wav",
+      "sleeve": "assets/sleeves/low-ceiling.svg"
+    }
+  ]
+}

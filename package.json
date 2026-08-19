@@ -1,0 +1,22 @@
+{
+  "name": "portfolio-player",
+  "version": "1.0.0",
+  "description": "An interactive vinyl record player for a portfolio site — pick a sleeve, the record slides out, lands on the platter and plays.",
+  "type": "module",
+  "main": "src/vinyl-player.js",
+  "exports": {
+    ".": "./src/vinyl-player.js",
+    "./styles": "./src/styles.js"
+  },
+  "files": ["src"],
+  "scripts": {
+    "start": "python3 -m http.server 8765",
+    "assets": "python3 tools/make-placeholders.py",
+    "test": "node test/run.mjs"
+  },
+  "keywords": ["vinyl", "turntable", "audio-player", "web-component", "portfolio"],
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

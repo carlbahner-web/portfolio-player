@@ -1964,10 +1964,9 @@ class VinylPlayer extends HTMLElement {
     a.addEventListener('timeupdate', () => this._paintProgress());
 
     a.addEventListener('error', () => {
-      const track = this._tracks[this.current];
       this._busy = false;
       this._setStatus(
-        `Couldn't load ${track ? `"${track.title}"` : 'that track'}. Check the file path and that the server sends audio/mpeg.`,
+        "This song won't play right now.",
         true,
       );
       this._rampSpin(0, 500);

@@ -242,7 +242,7 @@ for (const width of [1400, 900, 640, 420, 360]) {
   await page.locator('vinyl-player').locator('.sleeve').nth(0).click();
   await page.waitForTimeout(5000);
   const s = await readState(page);
-  check('a missing audio file reports an error', /couldn't load/i.test(s.status), s.status);
+  check('a missing audio file says "This song won\'t play right now."', s.status === "This song won't play right now.", s.status);
   check('a missing audio file clears the busy flag', s.busy === false);
   await page.close();
 }

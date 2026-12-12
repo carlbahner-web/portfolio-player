@@ -266,6 +266,24 @@ for (const width of [1400, 900, 640, 420, 360]) {
   await page.close();
 }
 
+/* ---- 7. a track list that isn't there says the plain line ---------------- */
+/* Godzilla round, 12 Dec 2026: it said "Could not load <file>: 404 File not found". */
+{
+  const page = await newPage({ viewport: { width: 1000, height: 900 } });
+  const said = await page.evaluate(async () => {
+    const el = document.createElement('vinyl-player');
+    el.setAttribute('src', 'assets/does-not-exist.json');
+    document.body.appendChild(el);
+    for (let i = 0; i < 40 && !el.shadowRoot?.getElementById('status')?.textContent; i += 1) {
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    return el.shadowRoot.getElementById('status').textContent;
+  });
+  check('a track list that isn\'t there says "Can\'t reach StudioLand. Check your connection and try again."',
+    said === "Can't reach StudioLand. Check your connection and try again.", said);
+  await page.close();
+}
+
 check('no uncaught console errors', consoleErrors.length === 0, consoleErrors.join(' | '));
 
 await browser.close();

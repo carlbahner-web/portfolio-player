@@ -298,7 +298,7 @@ export class VinylPlayer extends HTMLElement {
       const data = await res.json();
       this.tracks = Array.isArray(data) ? data : data.tracks;
     } catch (err) {
-      this._setStatus(`Could not load ${src}: ${err.message}`, true);
+      this._setStatus(`Can't reach StudioLand. Check your connection and try again.`, true);
     }
   }
 

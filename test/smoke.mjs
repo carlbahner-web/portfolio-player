@@ -203,7 +203,7 @@ async function settle(page, timeout = 15000) {
 }
 
 /* ---- 4. layout does not scroll sideways --------------------------------- */
-for (const width of [1400, 900, 640, 420, 360]) {
+for (const width of [1400, 900, 640, 420, 360, 320]) {
   const page = await newPage({ viewport: { width, height: 900 } });
   await page.locator('vinyl-player').locator('.sleeve').nth(0).click();
   await settle(page);
@@ -279,8 +279,8 @@ for (const width of [1400, 900, 640, 420, 360]) {
     }
     return el.shadowRoot.getElementById('status').textContent;
   });
-  check('a track list that isn\'t there says "Can\'t reach StudioLand. Check your connection and try again."',
-    said === "Can't reach StudioLand. Check your connection and try again.", said);
+  check('a track list that isn\'t there says "The link to the record list didn\'t work."',
+    said === "The link to the record list didn't work.", said);
   await page.close();
 }
 

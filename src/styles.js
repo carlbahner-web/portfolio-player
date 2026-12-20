@@ -520,12 +520,15 @@ button svg { width: 18px; height: 18px; display: block; fill: currentColor; }
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
 }
 
 .vol input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
   width: 74px;
+  min-width: 36px;
+  flex: 0 1 74px;
   height: 18px;
   background: transparent;
   cursor: pointer;
@@ -624,6 +627,7 @@ button svg { width: 18px; height: 18px; display: block; fill: currentColor; }
 }
 
 .sleeve:hover .sleeve-peek,
+.sleeve[data-next="true"] .sleeve-peek,
 .sleeve:focus-visible .sleeve-peek { transform: translateX(26%) rotate(-4deg); }
 
 .sleeve[data-state="deck"] .sleeve-peek { opacity: 0; transition: none; }
@@ -751,6 +755,8 @@ button svg { width: 18px; height: 18px; display: block; fill: currentColor; }
    ========================================================================== */
 
 .status {
+  clear: both;
+  overflow-wrap: anywhere;
   margin-top: 10px;
   font-size: 12px;
   color: var(--pp-muted);

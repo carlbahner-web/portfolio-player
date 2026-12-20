@@ -66,7 +66,11 @@ const tracks = SLUGS.map(([slug, title, role, year, root, degrees]) => ({
 
 /* ---- the page ----------------------------------------------------------- */
 
-const html = `<title>Vinyl Portfolio Player</title>
+// The page is an Artifact fragment, so it has no <html> of its own to say its language. A lone <html lang> start tag
+// carries it: opened on its own it is the page's root; pasted inside another page's skeleton, the parser adds lang to
+// that page's root (accessibility round, 19 Dec 2026). No doctype, so the page renders exactly as before.
+const html = `<html lang="en">
+<title>Vinyl Portfolio Player</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Literata:opsz,wght@7..72,400;7..72,500&family=Space+Mono:wght@400;700&display=swap">

@@ -298,7 +298,7 @@ export class VinylPlayer extends HTMLElement {
       const data = await res.json();
       this.tracks = Array.isArray(data) ? data : data.tracks;
     } catch (err) {
-      this._setStatus(`Can't reach StudioLand. Check your connection and try again.`, true);
+      this._setStatus("The link to the record list didn't work.", true);
     }
   }
 
@@ -361,6 +361,8 @@ export class VinylPlayer extends HTMLElement {
     const gen = ++this._gen;
     this._busy = true;
     this._syncButtons();
+    this.el.shelf.querySelectorAll('.sleeve[data-next]').forEach((e) => delete e.dataset.next);
+    this._showDeck();
 
     this.audio.pause();
     this._stopTick();
@@ -406,6 +408,29 @@ export class VinylPlayer extends HTMLElement {
 
     this._busy = false;
     await this._startPlayback(gen);
+  }
+
+  /** Bring the deck into view, so the record's flight and the needle are seen
+   *  when the sleeve tapped sits below the deck (a phone shows them stacked). */
+  _showDeck() {
+    this.el.disc?.closest('.deck')?.scrollIntoView({
+      block: 'nearest', inline: 'nearest',
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+    });
+  }
+
+  /** At the end of a side, let the next sleeve slide its record out a little
+   *  and scroll it into view, so the next record is there to tap. */
+  _peekNext() {
+    if (this._tracks.length < 2) return;
+    const next = this._sleeveEl((this.current + 1) % this._tracks.length);
+    if (!next) return;
+    this.el.shelf.querySelectorAll('.sleeve[data-next]').forEach((e) => delete e.dataset.next);
+    next.dataset.next = 'true';
+    next.scrollIntoView({
+      block: 'nearest', inline: 'nearest',
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+    });
   }
 
   /** Fly a record from its sleeve in the shelf onto the platter. */
@@ -682,6 +707,7 @@ export class VinylPlayer extends HTMLElement {
         this._select((this.current + 1) % this._tracks.length);
       } else {
         this._setStatus('Side finished.');
+        this._peekNext();
       }
     });
 
